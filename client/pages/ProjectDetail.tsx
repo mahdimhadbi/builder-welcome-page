@@ -48,7 +48,7 @@ export default function ProjectDetail() {
 
   if (!project) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-[#11181F] via-[#1a2f4a] to-[#0f3a3f] flex items-center justify-center px-4">
+      <div className="min-h-screen bg-gradient-to-br from-[#11181F] via-[#0f1823] to-[#0a0f18] flex items-center justify-center px-4">
         <div className="text-center">
           <h1 className="text-3xl font-bold text-white mb-4">
             Project not found
