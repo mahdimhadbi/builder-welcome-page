@@ -65,7 +65,7 @@ export default function ProjectDetail() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#11181F] via-[#1a2f4a] to-[#0f3a3f] relative overflow-hidden">
+    <div className="min-h-screen bg-gradient-to-br from-[#11181F] via-[#0f1823] to-[#0a0f18] relative overflow-hidden">
       {/* Animated background elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-0 right-0 w-96 h-96 bg-green-500/10 rounded-full mix-blend-screen filter blur-3xl animate-pulse"></div>
