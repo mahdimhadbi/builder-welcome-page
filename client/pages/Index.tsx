@@ -64,17 +64,17 @@ export default function Index() {
             <button
               key={project.id}
               onClick={() => handleProjectClick(project.id)}
-              className="group relative overflow-hidden rounded-2xl backdrop-blur-xl p-8 transition-all duration-500 cursor-pointer border border-white/10 hover:border-green-400/50"
+              className="group relative overflow-hidden rounded-2xl backdrop-blur-xl p-8 transition-all duration-500 cursor-pointer border border-white/15 hover:border-green-400/60"
               style={{
-                background: "rgba(255, 255, 255, 0.05)",
+                background: "rgba(17, 24, 31, 0.4)",
                 animation: `slideUp 0.6s ease-out ${index * 0.1}s backwards`,
               }}
             >
               {/* Animated gradient border */}
-              <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-green-400/20 to-cyan-400/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+              <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-green-400/30 to-cyan-400/30 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
 
               {/* Gradient glow on hover */}
-              <div className="absolute -inset-0.5 bg-gradient-to-br from-green-500 to-cyan-500 rounded-2xl opacity-0 group-hover:opacity-20 blur group-hover:blur-md transition-all duration-500 -z-10"></div>
+              <div className="absolute -inset-0.5 bg-gradient-to-br from-green-500 to-cyan-500 rounded-2xl opacity-0 group-hover:opacity-30 blur-lg group-hover:blur-2xl transition-all duration-500 -z-10"></div>
 
               {/* Content */}
               <div className="relative z-10 flex flex-col items-center justify-center h-40">
@@ -84,7 +84,7 @@ export default function Index() {
               </div>
 
               {/* Subtle shine effect */}
-              <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/10 to-white/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 transform -skew-x-12 group-hover:translate-x-full" style={{ animation: "shimmer 2s infinite" }}></div>
+              <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/15 to-white/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 transform -skew-x-12 group-hover:translate-x-full" style={{ animation: "shimmer 2s infinite" }}></div>
             </button>
           ))}
         </div>
