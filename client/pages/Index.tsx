@@ -86,7 +86,7 @@ export default function Index() {
               onClick={() => handleProjectClick(project.id)}
               className="group relative overflow-hidden rounded-2xl backdrop-blur-xl p-8 transition-all duration-500 cursor-pointer border border-white/15 hover:border-green-400/60"
               style={{
-                background: "rgba(17, 24, 31, 0.4)",
+                background: "rgba(17, 24, 31, 0.65)",
                 animation: `slideUp 0.6s ease-out ${index * 0.1}s backwards`,
               }}
             >
