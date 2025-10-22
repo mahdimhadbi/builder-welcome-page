@@ -2,39 +2,28 @@ import { useNavigate } from "react-router-dom";
 
 const projects = [
   {
-    id: "aruba-tn-lab",
-    name: "Aruba TN lab Documentation",
-    icon: "📚",
-  },
-  {
     id: "quick-access",
     name: "Quick access",
-    icon: "⚡",
   },
   {
     id: "wired-technology",
     name: "Wired Technology",
-    icon: "🔌",
   },
   {
     id: "advanced-wired",
     name: "Advanced Wired Technology",
-    icon: "🔌✨",
   },
   {
     id: "wireless-iap",
     name: "Wireless IAP",
-    icon: "📡",
   },
   {
     id: "wireless-aos",
     name: "Wireless AOS",
-    icon: "☁️",
   },
   {
     id: "clearpass",
     name: "Clearpass",
-    icon: "🔐",
   },
 ];
 
@@ -46,44 +35,81 @@ export default function Index() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900 flex flex-col items-center justify-center px-4 py-16">
-      <div className="text-center w-full max-w-4xl">
+    <div className="min-h-screen bg-gradient-to-br from-[#11181F] via-[#1a2f4a] to-[#0f3a3f] flex flex-col items-center justify-center px-4 py-16 relative overflow-hidden">
+      {/* Animated background elements */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-green-500/10 rounded-full mix-blend-screen filter blur-3xl animate-pulse"></div>
+        <div className="absolute bottom-0 left-0 w-96 h-96 bg-cyan-500/10 rounded-full mix-blend-screen filter blur-3xl animate-pulse" style={{ animationDelay: "1s" }}></div>
+      </div>
+
+      <div className="text-center w-full max-w-5xl relative z-10">
         {/* Logo Section */}
-        <div className="mb-16">
+        <div className="mb-20">
           <img
             src="https://cdn.builder.io/api/v1/image/assets%2Fe38be570c9fa4db4bf5ac93e31effdc0%2Fe55c875be05548bd94b0c383c113b044?format=webp&width=800"
             alt="HPE Logo"
-            className="h-24 mx-auto mb-4 drop-shadow-lg"
+            className="h-24 mx-auto mb-6 drop-shadow-2xl"
           />
-          <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
+          <h1 className="text-5xl md:text-6xl font-bold text-white mb-4 bg-gradient-to-r from-white to-green-300 bg-clip-text text-transparent">
             Welcome
           </h1>
           <p className="text-lg text-slate-300">
-            Select a project to get started
+            Select a project to explore
           </p>
         </div>
 
         {/* Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 w-full">
-          {projects.map((project) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full">
+          {projects.map((project, index) => (
             <button
               key={project.id}
               onClick={() => handleProjectClick(project.id)}
-              className="group relative overflow-hidden rounded-lg bg-gradient-to-br from-slate-800 to-slate-700 p-6 transition-all duration-300 hover:from-cyan-500 hover:to-blue-500 hover:shadow-2xl hover:shadow-cyan-500/50 cursor-pointer border border-slate-700 hover:border-cyan-400"
+              className="group relative overflow-hidden rounded-2xl backdrop-blur-xl p-8 transition-all duration-500 cursor-pointer border border-white/10 hover:border-green-400/50"
+              style={{
+                background: "rgba(255, 255, 255, 0.05)",
+                animation: `slideUp 0.6s ease-out ${index * 0.1}s backwards`,
+              }}
             >
-              <div className="relative z-10 flex flex-col items-center justify-center h-32">
-                <span className="text-4xl mb-3 group-hover:scale-110 transition-transform duration-300">
-                  {project.icon}
-                </span>
-                <h3 className="text-sm md:text-base font-semibold text-white group-hover:text-slate-900 transition-colors duration-300">
+              {/* Animated gradient border */}
+              <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-green-400/20 to-cyan-400/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+
+              {/* Gradient glow on hover */}
+              <div className="absolute -inset-0.5 bg-gradient-to-br from-green-500 to-cyan-500 rounded-2xl opacity-0 group-hover:opacity-20 blur group-hover:blur-md transition-all duration-500 -z-10"></div>
+
+              {/* Content */}
+              <div className="relative z-10 flex flex-col items-center justify-center h-40">
+                <h3 className="text-lg md:text-xl font-bold text-white group-hover:text-green-300 transition-all duration-300 text-center">
                   {project.name}
                 </h3>
               </div>
-              <div className="absolute inset-0 bg-gradient-to-br from-cyan-400/0 to-blue-500/0 group-hover:from-cyan-400/20 group-hover:to-blue-500/20 transition-all duration-300"></div>
+
+              {/* Subtle shine effect */}
+              <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/10 to-white/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 transform -skew-x-12 group-hover:translate-x-full" style={{ animation: "shimmer 2s infinite" }}></div>
             </button>
           ))}
         </div>
       </div>
+
+      <style>{`
+        @keyframes slideUp {
+          from {
+            opacity: 0;
+            transform: translateY(30px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        @keyframes shimmer {
+          0% {
+            transform: translateX(-100%);
+          }
+          100% {
+            transform: translateX(100%);
+          }
+        }
+      `}</style>
     </div>
   );
 }
