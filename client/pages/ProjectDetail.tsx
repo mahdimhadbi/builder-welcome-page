@@ -118,7 +118,7 @@ export default function ProjectDetail() {
               </p>
               <button
                 onClick={() => alert("Getting Started section will be expanded here")}
-                className="w-full bg-white/5 hover:bg-white/10 backdrop-blur-xl rounded-lg p-6 border border-white/10 hover:border-green-400/50 transition-all duration-300 text-left group"
+                className="w-full bg-white/12 hover:bg-white/15 backdrop-blur-xl rounded-lg p-6 border border-white/15 hover:border-green-400/50 transition-all duration-300 text-left group"
               >
                 <h3 className="text-lg font-semibold text-white mb-3 group-hover:text-green-300 transition-colors duration-300">
                   Getting Started
@@ -133,7 +133,7 @@ export default function ProjectDetail() {
 
             {/* Sections Grid */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="backdrop-blur-xl bg-white/5 rounded-2xl p-6 border border-white/10 hover:bg-white/10 hover:border-green-400/50 transition-all duration-300">
+              <div className="backdrop-blur-xl bg-white/12 rounded-2xl p-6 border border-white/15 hover:bg-white/15 hover:border-green-400/50 transition-all duration-300">
                 <h3 className="text-lg font-semibold text-white mb-2">
                   Documentation
                 </h3>
@@ -141,7 +141,7 @@ export default function ProjectDetail() {
                   Detailed documentation and technical references
                 </p>
               </div>
-              <div className="backdrop-blur-xl bg-white/5 rounded-2xl p-6 border border-white/10 hover:bg-white/10 hover:border-green-400/50 transition-all duration-300">
+              <div className="backdrop-blur-xl bg-white/12 rounded-2xl p-6 border border-white/15 hover:bg-white/15 hover:border-green-400/50 transition-all duration-300">
                 <h3 className="text-lg font-semibold text-white mb-2">
                   Configuration Guides
                 </h3>
@@ -149,7 +149,7 @@ export default function ProjectDetail() {
                   Step-by-step setup and configuration instructions
                 </p>
               </div>
-              <div className="backdrop-blur-xl bg-white/5 rounded-2xl p-6 border border-white/10 hover:bg-white/10 hover:border-green-400/50 transition-all duration-300">
+              <div className="backdrop-blur-xl bg-white/12 rounded-2xl p-6 border border-white/15 hover:bg-white/15 hover:border-green-400/50 transition-all duration-300">
                 <h3 className="text-lg font-semibold text-white mb-2">
                   Troubleshooting
                 </h3>
@@ -157,7 +157,7 @@ export default function ProjectDetail() {
                   Common issues and solutions
                 </p>
               </div>
-              <div className="backdrop-blur-xl bg-white/5 rounded-2xl p-6 border border-white/10 hover:bg-white/10 hover:border-green-400/50 transition-all duration-300">
+              <div className="backdrop-blur-xl bg-white/12 rounded-2xl p-6 border border-white/15 hover:bg-white/15 hover:border-green-400/50 transition-all duration-300">
                 <h3 className="text-lg font-semibold text-white mb-2">
                   Best Practices
                 </h3>
@@ -170,7 +170,7 @@ export default function ProjectDetail() {
 
           {/* Sidebar */}
           <div className="lg:col-span-1">
-            <div className="backdrop-blur-xl bg-white/5 rounded-2xl p-6 border border-white/10 sticky top-20 hover:bg-white/10 transition-all duration-300">
+            <div className="backdrop-blur-xl bg-white/12 rounded-2xl p-6 border border-white/15 sticky top-20 hover:bg-white/15 transition-all duration-300">
               <h3 className="text-lg font-semibold text-white mb-4">
                 Quick Links
               </h3>
