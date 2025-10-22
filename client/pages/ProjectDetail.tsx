@@ -2,12 +2,6 @@ import { useParams, useNavigate } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 
 const projectInfo = {
-  "aruba-tn-lab": {
-    name: "Aruba TN lab Documentation",
-    icon: "📚",
-    description:
-      "Complete documentation for Aruba TN lab environment including setup, configuration, and best practices.",
-  },
   "quick-access": {
     name: "Quick access",
     icon: "⚡",
