@@ -82,8 +82,6 @@ export default function Index() {
                 </h3>
               </div>
 
-              {/* Subtle shine effect */}
-              <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/15 to-white/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 transform -skew-x-12 group-hover:translate-x-full" style={{ animation: "shimmer 2s infinite" }}></div>
             </button>
           ))}
         </div>
