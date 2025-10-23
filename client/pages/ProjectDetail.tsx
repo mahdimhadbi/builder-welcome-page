@@ -70,15 +70,6 @@ export default function ProjectDetail() {
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-0 right-0 w-96 h-96 bg-green-500/10 rounded-full mix-blend-screen filter blur-3xl animate-pulse"></div>
         <div className="absolute bottom-0 left-0 w-96 h-96 bg-cyan-500/10 rounded-full mix-blend-screen filter blur-3xl animate-pulse" style={{ animationDelay: "1s" }}></div>
-        {/* Mouse-tracking glow */}
-        <div
-          className="absolute w-96 h-96 bg-green-500/15 rounded-full mix-blend-screen filter blur-3xl transition-all duration-100"
-          style={{
-            left: `${mousePos.x - 192}px`,
-            top: `${mousePos.y - 192}px`,
-            opacity: 0.6,
-          }}
-        ></div>
       </div>
 
       {/* Header */}
