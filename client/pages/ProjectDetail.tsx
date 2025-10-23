@@ -113,38 +113,73 @@ export default function ProjectDetail() {
 
             {/* Sections Grid */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="backdrop-blur-xl bg-white/12 rounded-2xl p-6 border border-white/15 hover:bg-white/15 hover:border-green-400/50 transition-all duration-300">
+              {/* DOCUMENTATION CARD - Add your URL here in the href */}
+              <a
+                href="#"
+                onClick={(e) => {
+                  e.preventDefault();
+                  alert("Add your documentation URL");
+                }}
+                className="backdrop-blur-xl bg-white/12 rounded-2xl p-6 border border-white/15 hover:bg-white/15 hover:border-green-400/50 transition-all duration-300 block cursor-pointer"
+              >
                 <h3 className="text-lg font-semibold text-white mb-2">
                   Documentation
                 </h3>
                 <p className="text-slate-400 text-sm">
                   Detailed documentation and technical references
                 </p>
-              </div>
-              <div className="backdrop-blur-xl bg-white/12 rounded-2xl p-6 border border-white/15 hover:bg-white/15 hover:border-green-400/50 transition-all duration-300">
+              </a>
+
+              {/* CONFIGURATION GUIDES CARD - Add your URL here in the href */}
+              <a
+                href="#"
+                onClick={(e) => {
+                  e.preventDefault();
+                  alert("Add your configuration guides URL");
+                }}
+                className="backdrop-blur-xl bg-white/12 rounded-2xl p-6 border border-white/15 hover:bg-white/15 hover:border-green-400/50 transition-all duration-300 block cursor-pointer"
+              >
                 <h3 className="text-lg font-semibold text-white mb-2">
                   Configuration Guides
                 </h3>
                 <p className="text-slate-400 text-sm">
                   Step-by-step setup and configuration instructions
                 </p>
-              </div>
-              <div className="backdrop-blur-xl bg-white/12 rounded-2xl p-6 border border-white/15 hover:bg-white/15 hover:border-green-400/50 transition-all duration-300">
+              </a>
+
+              {/* TROUBLESHOOTING CARD - Add your URL here in the href */}
+              <a
+                href="#"
+                onClick={(e) => {
+                  e.preventDefault();
+                  alert("Add your troubleshooting URL");
+                }}
+                className="backdrop-blur-xl bg-white/12 rounded-2xl p-6 border border-white/15 hover:bg-white/15 hover:border-green-400/50 transition-all duration-300 block cursor-pointer"
+              >
                 <h3 className="text-lg font-semibold text-white mb-2">
                   Troubleshooting
                 </h3>
                 <p className="text-slate-400 text-sm">
                   Common issues and solutions
                 </p>
-              </div>
-              <div className="backdrop-blur-xl bg-white/12 rounded-2xl p-6 border border-white/15 hover:bg-white/15 hover:border-green-400/50 transition-all duration-300">
+              </a>
+
+              {/* BEST PRACTICES CARD - Add your URL here in the href */}
+              <a
+                href="#"
+                onClick={(e) => {
+                  e.preventDefault();
+                  alert("Add your best practices URL");
+                }}
+                className="backdrop-blur-xl bg-white/12 rounded-2xl p-6 border border-white/15 hover:bg-white/15 hover:border-green-400/50 transition-all duration-300 block cursor-pointer"
+              >
                 <h3 className="text-lg font-semibold text-white mb-2">
                   Best Practices
                 </h3>
                 <p className="text-slate-400 text-sm">
                   Industry standards and optimization tips
                 </p>
-              </div>
+              </a>
             </div>
           </div>
 
