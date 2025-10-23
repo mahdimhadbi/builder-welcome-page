@@ -54,7 +54,7 @@ export default function Index() {
             Welcome
           </h1>
           <p className="text-lg text-slate-300">
-            Select a project to explore
+            Select your project
           </p>
         </div>
 
