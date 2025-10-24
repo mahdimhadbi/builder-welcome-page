@@ -7,6 +7,7 @@ const projectInfo = {
     icon: "⚡",
     description:
       "Quick reference guide for frequently used tools and resources.",
+    gettingStarted: "https://example.com/quick-access/getting-started",
     sections: {
       documentation: "https://example.com/quick-access/documentation",
       configuration: "https://example.com/quick-access/configuration",
