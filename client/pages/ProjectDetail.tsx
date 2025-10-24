@@ -46,7 +46,7 @@ const projectInfo = {
     icon: "📡",
     description:
       "Information Access Point (IAP) configuration and deployment guides.",
-    gettingStarted: "https://example.com/wireless-iap/getting-started",
+    gettingStarted: "http://172.17.2.170:8080/home/wireless-iap",
     sections: {
       documentation: "https://example.com/wireless-iap/documentation",
       configuration: "https://example.com/wireless-iap/configuration",
