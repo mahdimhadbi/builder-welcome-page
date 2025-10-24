@@ -7,36 +7,72 @@ const projectInfo = {
     icon: "⚡",
     description:
       "Quick reference guide for frequently used tools and resources.",
+    sections: {
+      documentation: "https://example.com/quick-access/documentation",
+      configuration: "https://example.com/quick-access/configuration",
+      troubleshooting: "https://example.com/quick-access/troubleshooting",
+      bestPractices: "https://example.com/quick-access/best-practices",
+    },
   },
   "wired-technology": {
     name: "Wired Technology",
     icon: "🔌",
     description:
       "Comprehensive guide to wired network technology, implementation, and troubleshooting.",
+    sections: {
+      documentation: "https://example.com/wired-technology/documentation",
+      configuration: "https://example.com/wired-technology/configuration",
+      troubleshooting: "https://example.com/wired-technology/troubleshooting",
+      bestPractices: "https://example.com/wired-technology/best-practices",
+    },
   },
   "advanced-wired": {
     name: "Advanced Wired Technology",
     icon: "🔌✨",
     description:
       "Advanced topics in wired networking including security, optimization, and enterprise solutions.",
+    sections: {
+      documentation: "https://example.com/advanced-wired/documentation",
+      configuration: "https://example.com/advanced-wired/configuration",
+      troubleshooting: "https://example.com/advanced-wired/troubleshooting",
+      bestPractices: "https://example.com/advanced-wired/best-practices",
+    },
   },
   "wireless-iap": {
     name: "Wireless IAP",
     icon: "📡",
     description:
       "Information Access Point (IAP) configuration and deployment guides.",
+    sections: {
+      documentation: "https://example.com/wireless-iap/documentation",
+      configuration: "https://example.com/wireless-iap/configuration",
+      troubleshooting: "https://example.com/wireless-iap/troubleshooting",
+      bestPractices: "https://example.com/wireless-iap/best-practices",
+    },
   },
   "wireless-aos": {
     name: "Wireless AOS",
     icon: "☁️",
     description:
       "Aruba Operating System (AOS) documentation for wireless controllers and access points.",
+    sections: {
+      documentation: "https://example.com/wireless-aos/documentation",
+      configuration: "https://example.com/wireless-aos/configuration",
+      troubleshooting: "https://example.com/wireless-aos/troubleshooting",
+      bestPractices: "https://example.com/wireless-aos/best-practices",
+    },
   },
   clearpass: {
     name: "Clearpass",
     icon: "🔐",
     description:
       "Network Access Control and policy management using Clearpass solution.",
+    sections: {
+      documentation: "https://example.com/clearpass/documentation",
+      configuration: "https://example.com/clearpass/configuration",
+      troubleshooting: "https://example.com/clearpass/troubleshooting",
+      bestPractices: "https://example.com/clearpass/best-practices",
+    },
   },
 };
 
