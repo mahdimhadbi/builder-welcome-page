@@ -138,9 +138,11 @@ export default function ProjectDetail() {
               <p className="text-slate-300 leading-relaxed mb-6">
                 {project.description}
               </p>
-              <button
-                onClick={() => alert("Getting Started section will be expanded here")}
-                className="w-full bg-white/12 hover:bg-white/15 backdrop-blur-xl rounded-lg p-6 border border-white/15 hover:border-green-400/50 transition-all duration-300 text-left group"
+              <a
+                href={project.gettingStarted}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block w-full bg-white/12 hover:bg-white/15 backdrop-blur-xl rounded-lg p-6 border border-white/15 hover:border-green-400/50 transition-all duration-300 text-left group"
               >
                 <h3 className="text-lg font-semibold text-white mb-3 group-hover:text-green-300 transition-colors duration-300">
                   Getting Started
@@ -150,7 +152,7 @@ export default function ProjectDetail() {
                   project. You can ask for documentation, guides, tutorials, or
                   any other information you need.
                 </p>
-              </button>
+              </a>
             </div>
 
             {/* Sections Grid */}
