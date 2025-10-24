@@ -20,6 +20,7 @@ const projectInfo = {
     icon: "🔌",
     description:
       "Comprehensive guide to wired network technology, implementation, and troubleshooting.",
+    gettingStarted: "https://example.com/wired-technology/getting-started",
     sections: {
       documentation: "https://example.com/wired-technology/documentation",
       configuration: "https://example.com/wired-technology/configuration",
@@ -32,6 +33,7 @@ const projectInfo = {
     icon: "🔌✨",
     description:
       "Advanced topics in wired networking including security, optimization, and enterprise solutions.",
+    gettingStarted: "http://172.17.2.170:8080/home/advanced-wired-technology",
     sections: {
       documentation: "https://example.com/advanced-wired/documentation",
       configuration: "https://example.com/advanced-wired/configuration",
@@ -44,6 +46,7 @@ const projectInfo = {
     icon: "📡",
     description:
       "Information Access Point (IAP) configuration and deployment guides.",
+    gettingStarted: "https://example.com/wireless-iap/getting-started",
     sections: {
       documentation: "https://example.com/wireless-iap/documentation",
       configuration: "https://example.com/wireless-iap/configuration",
@@ -56,6 +59,7 @@ const projectInfo = {
     icon: "☁️",
     description:
       "Aruba Operating System (AOS) documentation for wireless controllers and access points.",
+    gettingStarted: "https://example.com/wireless-aos/getting-started",
     sections: {
       documentation: "https://example.com/wireless-aos/documentation",
       configuration: "https://example.com/wireless-aos/configuration",
@@ -68,6 +72,7 @@ const projectInfo = {
     icon: "🔐",
     description:
       "Network Access Control and policy management using Clearpass solution.",
+    gettingStarted: "https://example.com/clearpass/getting-started",
     sections: {
       documentation: "https://example.com/clearpass/documentation",
       configuration: "https://example.com/clearpass/configuration",
