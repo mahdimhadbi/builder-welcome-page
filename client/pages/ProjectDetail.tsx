@@ -149,13 +149,11 @@ export default function ProjectDetail() {
 
             {/* Sections Grid */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {/* DOCUMENTATION CARD - Add your URL here in the href */}
+              {/* DOCUMENTATION CARD - Links to project.sections.documentation URL */}
               <a
-                href="#"
-                onClick={(e) => {
-                  e.preventDefault();
-                  alert("Add your documentation URL");
-                }}
+                href={project.sections.documentation}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="backdrop-blur-xl bg-white/12 rounded-2xl p-6 border border-white/15 hover:bg-white/15 hover:border-green-400/50 transition-all duration-300 block cursor-pointer"
               >
                 <h3 className="text-lg font-semibold text-white mb-2">
@@ -166,13 +164,11 @@ export default function ProjectDetail() {
                 </p>
               </a>
 
-              {/* CONFIGURATION GUIDES CARD - Add your URL here in the href */}
+              {/* CONFIGURATION GUIDES CARD - Links to project.sections.configuration URL */}
               <a
-                href="#"
-                onClick={(e) => {
-                  e.preventDefault();
-                  alert("Add your configuration guides URL");
-                }}
+                href={project.sections.configuration}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="backdrop-blur-xl bg-white/12 rounded-2xl p-6 border border-white/15 hover:bg-white/15 hover:border-green-400/50 transition-all duration-300 block cursor-pointer"
               >
                 <h3 className="text-lg font-semibold text-white mb-2">
@@ -183,13 +179,11 @@ export default function ProjectDetail() {
                 </p>
               </a>
 
-              {/* TROUBLESHOOTING CARD - Add your URL here in the href */}
+              {/* TROUBLESHOOTING CARD - Links to project.sections.troubleshooting URL */}
               <a
-                href="#"
-                onClick={(e) => {
-                  e.preventDefault();
-                  alert("Add your troubleshooting URL");
-                }}
+                href={project.sections.troubleshooting}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="backdrop-blur-xl bg-white/12 rounded-2xl p-6 border border-white/15 hover:bg-white/15 hover:border-green-400/50 transition-all duration-300 block cursor-pointer"
               >
                 <h3 className="text-lg font-semibold text-white mb-2">
@@ -200,13 +194,11 @@ export default function ProjectDetail() {
                 </p>
               </a>
 
-              {/* BEST PRACTICES CARD - Add your URL here in the href */}
+              {/* BEST PRACTICES CARD - Links to project.sections.bestPractices URL */}
               <a
-                href="#"
-                onClick={(e) => {
-                  e.preventDefault();
-                  alert("Add your best practices URL");
-                }}
+                href={project.sections.bestPractices}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="backdrop-blur-xl bg-white/12 rounded-2xl p-6 border border-white/15 hover:bg-white/15 hover:border-green-400/50 transition-all duration-300 block cursor-pointer"
               >
                 <h3 className="text-lg font-semibold text-white mb-2">
