@@ -199,6 +199,7 @@ export default function ProjectDetail() {
                           title="Open Quick Access in new tab"
                         >
                           <ExternalLink className="w-4 h-4" />
+                          <span className="text-sm">Open in Tab</span>
                         </button>
                       </div>
                     </div>
