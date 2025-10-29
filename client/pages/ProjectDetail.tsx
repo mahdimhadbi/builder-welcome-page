@@ -157,80 +157,68 @@ export default function ProjectDetail() {
               </p>
               {project.dashy && project.guacamole ? (
                 <div className="space-y-4">
-                  {!isFullscreen && (
-                    <div className="flex flex-wrap items-center gap-3 mb-6 justify-between">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <div className="flex gap-2">
-                          <button
-                            onClick={() => setActiveView("topology")}
-                            className={`flex items-center gap-2 px-6 py-3 rounded-lg font-semibold transition-all duration-300 ${
-                              activeView === "topology"
-                                ? "bg-green-500/20 border border-green-400/50 text-green-300"
-                                : "bg-white/12 border border-white/15 text-white hover:bg-white/15"
-                            }`}
-                          >
-                            <Network className="w-4 h-4" />
-                            Topology View
-                          </button>
-                          <button
-                            onClick={() => window.open(project.guacamole, "_blank")}
-                            className="flex items-center gap-2 px-4 py-3 rounded-lg font-semibold bg-white/12 border border-white/15 text-white hover:bg-white/15 hover:border-green-400/50 transition-all duration-300"
-                            title="Open Topology View in new tab"
-                          >
-                            <ExternalLink className="w-4 h-4" />
-                          </button>
-                        </div>
-
-                        <div className="flex gap-2">
-                          <button
-                            onClick={() => setActiveView("quickaccess")}
-                            className={`flex items-center gap-2 px-6 py-3 rounded-lg font-semibold transition-all duration-300 ${
-                              activeView === "quickaccess"
-                                ? "bg-green-500/20 border border-green-400/50 text-green-300"
-                                : "bg-white/12 border border-white/15 text-white hover:bg-white/15"
-                            }`}
-                          >
-                            <Zap className="w-4 h-4" />
-                            Quick Access
-                          </button>
-                          <button
-                            onClick={() => window.open(project.dashy, "_blank")}
-                            className="flex items-center gap-2 px-4 py-3 rounded-lg font-semibold bg-white/12 border border-white/15 text-white hover:bg-white/15 hover:border-green-400/50 transition-all duration-300"
-                            title="Open Quick Access in new tab"
-                          >
-                            <ExternalLink className="w-4 h-4" />
-                          </button>
-                        </div>
+                  <div className="flex flex-wrap items-center gap-3 mb-6 justify-between">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <div className="flex gap-2">
+                        <button
+                          onClick={() => setActiveView("topology")}
+                          className={`flex items-center gap-2 px-6 py-3 rounded-lg font-semibold transition-all duration-300 ${
+                            activeView === "topology"
+                              ? "bg-green-500/20 border border-green-400/50 text-green-300"
+                              : "bg-white/12 border border-white/15 text-white hover:bg-white/15"
+                          }`}
+                        >
+                          <Network className="w-4 h-4" />
+                          Topology View
+                        </button>
+                        <button
+                          onClick={() => window.open(project.guacamole, "_blank")}
+                          className="flex items-center gap-2 px-4 py-3 rounded-lg font-semibold bg-white/12 border border-white/15 text-white hover:bg-white/15 hover:border-green-400/50 transition-all duration-300"
+                          title="Open Topology View in new tab"
+                        >
+                          <ExternalLink className="w-4 h-4" />
+                        </button>
                       </div>
 
-                      <button
-                        onClick={() => setIsFullscreen(!isFullscreen)}
-                        className="flex items-center gap-2 px-4 py-3 rounded-lg font-semibold bg-white/12 border border-white/15 text-white hover:bg-white/15 hover:border-green-400/50 transition-all duration-300"
-                        title={isFullscreen ? "Exit fullscreen" : "Fullscreen"}
-                      >
-                        {isFullscreen ? (
-                          <Minimize className="w-4 h-4" />
-                        ) : (
-                          <Maximize className="w-4 h-4" />
-                        )}
-                      </button>
+                      <div className="flex gap-2">
+                        <button
+                          onClick={() => setActiveView("quickaccess")}
+                          className={`flex items-center gap-2 px-6 py-3 rounded-lg font-semibold transition-all duration-300 ${
+                            activeView === "quickaccess"
+                              ? "bg-green-500/20 border border-green-400/50 text-green-300"
+                              : "bg-white/12 border border-white/15 text-white hover:bg-white/15"
+                          }`}
+                        >
+                          <Zap className="w-4 h-4" />
+                          Quick Access
+                        </button>
+                        <button
+                          onClick={() => window.open(project.dashy, "_blank")}
+                          className="flex items-center gap-2 px-4 py-3 rounded-lg font-semibold bg-white/12 border border-white/15 text-white hover:bg-white/15 hover:border-green-400/50 transition-all duration-300"
+                          title="Open Quick Access in new tab"
+                        >
+                          <ExternalLink className="w-4 h-4" />
+                        </button>
+                      </div>
                     </div>
-                  )}
 
-                  {isFullscreen && (
                     <button
-                      onClick={() => setIsFullscreen(false)}
-                      className="fixed top-4 right-4 z-[60] flex items-center gap-2 px-4 py-3 rounded-lg font-semibold bg-white/12 border border-white/15 text-white hover:bg-white/15 hover:border-green-400/50 transition-all duration-300"
-                      title="Exit fullscreen"
+                      onClick={() => setIsFullscreen(!isFullscreen)}
+                      className="flex items-center gap-2 px-4 py-3 rounded-lg font-semibold bg-white/12 border border-white/15 text-white hover:bg-white/15 hover:border-green-400/50 transition-all duration-300"
+                      title={isFullscreen ? "Exit fullscreen" : "Fullscreen"}
                     >
-                      <Minimize className="w-4 h-4" />
+                      {isFullscreen ? (
+                        <Minimize className="w-4 h-4" />
+                      ) : (
+                        <Maximize className="w-4 h-4" />
+                      )}
                     </button>
-                  )}
+                  </div>
 
-                  <div className={`rounded-lg border border-white/15 overflow-hidden bg-black/20 transition-all duration-300 ${
+                  <div className={`relative rounded-lg border border-white/15 overflow-hidden bg-black/20 transition-all duration-300 ${
                     isFullscreen
-                      ? "fixed inset-0 z-50 rounded-none border-0"
-                      : "relative w-full h-[600px]"
+                      ? "w-screen h-screen fixed inset-0 z-50 rounded-none border-0"
+                      : "w-full h-[600px]"
                   }`}>
                     {activeView === "topology" && (
                       <iframe
