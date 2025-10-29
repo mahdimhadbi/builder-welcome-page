@@ -88,6 +88,9 @@ const projectInfo = {
 export default function ProjectDetail() {
   const { projectId } = useParams<{ projectId: string }>();
   const navigate = useNavigate();
+  const [activeView, setActiveView] = useState<"topology" | "quickaccess">(
+    "topology"
+  );
 
   const project = projectInfo[projectId as keyof typeof projectInfo];
 
