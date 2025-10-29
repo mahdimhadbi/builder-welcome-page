@@ -215,10 +215,10 @@ export default function ProjectDetail() {
                     </button>
                   </div>
 
-                  <div className={`relative rounded-lg border border-white/15 overflow-hidden bg-black/20 transition-all duration-300 ${
+                  <div className={`rounded-lg border border-white/15 overflow-hidden bg-black/20 transition-all duration-300 ${
                     isFullscreen
-                      ? "w-screen h-screen fixed inset-0 z-50 rounded-none border-0"
-                      : "w-full h-[600px]"
+                      ? "fixed top-0 left-0 w-screen h-screen z-50 rounded-none border-0"
+                      : "relative w-full h-[600px]"
                   }`}>
                     {activeView === "topology" && (
                       <iframe
