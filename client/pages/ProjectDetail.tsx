@@ -177,6 +177,7 @@ export default function ProjectDetail() {
                           title="Open Topology View in new tab"
                         >
                           <ExternalLink className="w-4 h-4" />
+                          <span className="text-sm">Open in Tab</span>
                         </button>
                       </div>
 
