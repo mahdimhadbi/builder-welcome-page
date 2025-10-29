@@ -215,27 +215,25 @@ export default function ProjectDetail() {
                     </button>
                   </div>
 
-                  <div className={`relative rounded-lg border border-white/15 overflow-hidden bg-black/20 transition-all duration-300 ${
-                    isFullscreen
-                      ? "w-screen h-screen fixed inset-0 z-50 rounded-none border-0"
-                      : "w-full h-[600px]"
-                  }`}>
-                    {activeView === "topology" && (
-                      <iframe
-                        src={project.guacamole}
-                        className="w-full h-full border-0"
-                        title="Topology View"
-                        allow="clipboard-read; clipboard-write"
-                      />
-                    )}
-                    {activeView === "quickaccess" && (
-                      <iframe
-                        src={project.dashy}
-                        className="w-full h-full border-0"
-                        title="Quick Access Dashboard"
-                      />
-                    )}
-                  </div>
+                  {!isFullscreen && (
+                    <div className="relative w-full h-[600px] rounded-lg border border-white/15 overflow-hidden bg-black/20">
+                      {activeView === "topology" && (
+                        <iframe
+                          src={project.guacamole}
+                          className="w-full h-full border-0"
+                          title="Topology View"
+                          allow="clipboard-read; clipboard-write"
+                        />
+                      )}
+                      {activeView === "quickaccess" && (
+                        <iframe
+                          src={project.dashy}
+                          className="w-full h-full border-0"
+                          title="Quick Access Dashboard"
+                        />
+                      )}
+                    </div>
+                  )}
                 </div>
               ) : (
                 <a
