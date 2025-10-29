@@ -157,8 +157,9 @@ export default function ProjectDetail() {
               </p>
               {project.dashy && project.guacamole ? (
                 <div className="space-y-4">
-                  <div className="flex flex-wrap items-center gap-3 mb-6 justify-between">
-                    <div className="flex flex-wrap items-center gap-2">
+                  <div className="space-y-4 mb-6">
+                    {/* Main View Toggle */}
+                    <div className="flex flex-wrap items-center gap-4">
                       <div className="flex gap-2">
                         <button
                           onClick={() => setActiveView("topology")}
@@ -173,13 +174,15 @@ export default function ProjectDetail() {
                         </button>
                         <button
                           onClick={() => window.open(project.guacamole, "_blank")}
-                          className="flex items-center gap-2 px-4 py-3 rounded-lg font-semibold bg-white/12 border border-white/15 text-white hover:bg-white/15 hover:border-green-400/50 transition-all duration-300"
+                          className="flex items-center gap-2 px-4 py-3 rounded-lg font-semibold bg-white/12 border border-white/15 text-white hover:bg-white/15 hover:border-green-400/50 transition-all duration-300 text-xs"
                           title="Open Topology View in new tab"
                         >
-                          <ExternalLink className="w-4 h-4" />
-                          <span className="text-sm">Open in Tab</span>
+                          <ExternalLink className="w-3 h-3" />
+                          Open
                         </button>
                       </div>
+
+                      <div className="w-px h-8 bg-white/10"></div>
 
                       <div className="flex gap-2">
                         <button
@@ -195,27 +198,34 @@ export default function ProjectDetail() {
                         </button>
                         <button
                           onClick={() => window.open(project.dashy, "_blank")}
-                          className="flex items-center gap-2 px-4 py-3 rounded-lg font-semibold bg-white/12 border border-white/15 text-white hover:bg-white/15 hover:border-green-400/50 transition-all duration-300"
+                          className="flex items-center gap-2 px-4 py-3 rounded-lg font-semibold bg-white/12 border border-white/15 text-white hover:bg-white/15 hover:border-green-400/50 transition-all duration-300 text-xs"
                           title="Open Quick Access in new tab"
                         >
-                          <ExternalLink className="w-4 h-4" />
-                          <span className="text-sm">Open in Tab</span>
+                          <ExternalLink className="w-3 h-3" />
+                          Open
                         </button>
                       </div>
+
+                      <div className="w-px h-8 bg-white/10"></div>
+
+                      <button
+                        onClick={() => setIsFullscreen(!isFullscreen)}
+                        className="flex items-center gap-2 px-6 py-3 rounded-lg font-semibold bg-white/12 border border-white/15 text-white hover:bg-white/15 hover:border-green-400/50 transition-all duration-300"
+                        title={isFullscreen ? "Exit fullscreen" : "Fullscreen"}
+                      >
+                        {isFullscreen ? (
+                          <Minimize className="w-4 h-4" />
+                        ) : (
+                          <Maximize className="w-4 h-4" />
+                        )}
+                        <span className="text-sm">Fullscreen</span>
+                      </button>
                     </div>
 
-                    <button
-                      onClick={() => setIsFullscreen(!isFullscreen)}
-                      className="flex items-center gap-2 px-4 py-3 rounded-lg font-semibold bg-white/12 border border-white/15 text-white hover:bg-white/15 hover:border-green-400/50 transition-all duration-300"
-                      title={isFullscreen ? "Exit fullscreen" : "Fullscreen"}
-                    >
-                      {isFullscreen ? (
-                        <Minimize className="w-4 h-4" />
-                      ) : (
-                        <Maximize className="w-4 h-4" />
-                      )}
-                      <span className="text-sm">Fullscreen</span>
-                    </button>
+                    {/* Hint text */}
+                    <div className="text-xs text-slate-400">
+                      Toggle between views • Open in new tab for full control • Expand to fullscreen
+                    </div>
                   </div>
 
                   {!isFullscreen && (
