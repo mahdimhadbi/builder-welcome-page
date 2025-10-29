@@ -101,6 +101,7 @@ export default function ProjectDetail() {
   const [activeView, setActiveView] = useState<"topology" | "quickaccess">(
     "topology"
   );
+  const [isFullscreen, setIsFullscreen] = useState(false);
 
   const project = projectInfo[projectId as keyof typeof projectInfo];
 
