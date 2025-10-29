@@ -1,5 +1,5 @@
 import { useParams, useNavigate } from "react-router-dom";
-import { ArrowLeft, Network, Zap, ExternalLink } from "lucide-react";
+import { ArrowLeft, Network, Zap, ExternalLink, Maximize, Minimize } from "lucide-react";
 import { useState } from "react";
 
 const projectInfo = {
