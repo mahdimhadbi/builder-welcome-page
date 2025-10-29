@@ -214,6 +214,7 @@ export default function ProjectDetail() {
                       ) : (
                         <Maximize className="w-4 h-4" />
                       )}
+                      <span className="text-sm">Fullscreen</span>
                     </button>
                   </div>
 
