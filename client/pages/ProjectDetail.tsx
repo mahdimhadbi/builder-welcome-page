@@ -24,8 +24,8 @@ const projectInfo = {
     description:
       "Comprehensive guide to wired network technology, implementation, and troubleshooting.",
     gettingStarted: "https://example.com/wired-technology/getting-started",
-    dashy: "example.wired-technology",
-    guacamole: "example.wired-technology",
+    dashy: "http://172.17.2.170:8081/",
+    guacamole: "http://172.17.2.170:9066/guacamole/",
     sections: {
       documentation: "https://example.com/wired-technology/documentation",
       configuration: "https://example.com/wired-technology/configuration",
@@ -39,8 +39,8 @@ const projectInfo = {
     description:
       "Advanced topics in wired networking including security, optimization, and enterprise solutions.",
     gettingStarted: "http://172.17.2.170:8080/home/advanced-wired-technology",
-    dashy: "example.advanced-wired",
-    guacamole: "example.advanced-wired",
+    dashy: "http://172.17.2.170:8082/",
+    guacamole: "http://172.17.2.170:9068/guacamole/#/",
     sections: {
       documentation: "https://example.com/advanced-wired/documentation",
       configuration: "https://example.com/advanced-wired/configuration",
@@ -54,8 +54,8 @@ const projectInfo = {
     description:
       "Information Access Point (IAP) configuration and deployment guides.",
     gettingStarted: "http://172.17.2.170:8080/home/wireless-iap",
-    dashy: "example.wireless-iap",
-    guacamole: "example.wireless-iap",
+    dashy: "http://172.17.2.170:8083/",
+    guacamole: "http://172.17.2.170:9070/guacamole/#/",
     sections: {
       documentation: "https://example.com/wireless-iap/documentation",
       configuration: "https://example.com/wireless-iap/configuration",
@@ -69,8 +69,8 @@ const projectInfo = {
     description:
       "Aruba Operating System (AOS) documentation for wireless controllers and access points.",
     gettingStarted: "https://example.com/wireless-aos/getting-started",
-    dashy: "example.wireless-aos",
-    guacamole: "example.wireless-aos",
+    dashy: "http://172.17.2.170:8084/",
+    guacamole: "http://172.17.2.170:9069/guacamole/#/",
     sections: {
       documentation: "https://example.com/wireless-aos/documentation",
       configuration: "https://example.com/wireless-aos/configuration",
