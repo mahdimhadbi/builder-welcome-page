@@ -9,6 +9,8 @@ const projectInfo = {
     description:
       "Quick reference guide for frequently used tools and resources.",
     gettingStarted: "https://example.com/quick-access/getting-started",
+    dashy: "example.quick-access",
+    guacamole: "example.quick-access",
     sections: {
       documentation: "https://example.com/quick-access/documentation",
       configuration: "https://example.com/quick-access/configuration",
@@ -22,6 +24,8 @@ const projectInfo = {
     description:
       "Comprehensive guide to wired network technology, implementation, and troubleshooting.",
     gettingStarted: "https://example.com/wired-technology/getting-started",
+    dashy: "example.wired-technology",
+    guacamole: "example.wired-technology",
     sections: {
       documentation: "https://example.com/wired-technology/documentation",
       configuration: "https://example.com/wired-technology/configuration",
@@ -35,6 +39,8 @@ const projectInfo = {
     description:
       "Advanced topics in wired networking including security, optimization, and enterprise solutions.",
     gettingStarted: "http://172.17.2.170:8080/home/advanced-wired-technology",
+    dashy: "example.advanced-wired",
+    guacamole: "example.advanced-wired",
     sections: {
       documentation: "https://example.com/advanced-wired/documentation",
       configuration: "https://example.com/advanced-wired/configuration",
@@ -48,6 +54,8 @@ const projectInfo = {
     description:
       "Information Access Point (IAP) configuration and deployment guides.",
     gettingStarted: "http://172.17.2.170:8080/home/wireless-iap",
+    dashy: "example.wireless-iap",
+    guacamole: "example.wireless-iap",
     sections: {
       documentation: "https://example.com/wireless-iap/documentation",
       configuration: "https://example.com/wireless-iap/configuration",
@@ -61,6 +69,8 @@ const projectInfo = {
     description:
       "Aruba Operating System (AOS) documentation for wireless controllers and access points.",
     gettingStarted: "https://example.com/wireless-aos/getting-started",
+    dashy: "example.wireless-aos",
+    guacamole: "example.wireless-aos",
     sections: {
       documentation: "https://example.com/wireless-aos/documentation",
       configuration: "https://example.com/wireless-aos/configuration",
