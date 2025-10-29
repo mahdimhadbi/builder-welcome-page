@@ -1,5 +1,6 @@
 import { useParams, useNavigate } from "react-router-dom";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Network, Zap } from "lucide-react";
+import { useState } from "react";
 
 const projectInfo = {
   "quick-access": {
