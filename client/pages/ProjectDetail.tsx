@@ -362,6 +362,34 @@ export default function ProjectDetail() {
           </div>
         </div>
       </div>
+
+      {/* Fullscreen Iframe */}
+      {isFullscreen && (
+        <div className="fixed inset-0 w-screen h-screen z-50 bg-black overflow-hidden">
+          <button
+            onClick={() => setIsFullscreen(false)}
+            className="absolute top-4 right-4 z-[60] flex items-center gap-2 px-4 py-3 rounded-lg font-semibold bg-white/12 border border-white/15 text-white hover:bg-white/15 hover:border-green-400/50 transition-all duration-300"
+            title="Exit fullscreen"
+          >
+            <Minimize className="w-4 h-4" />
+          </button>
+          {activeView === "topology" && (
+            <iframe
+              src={project.guacamole}
+              className="w-full h-full border-0"
+              title="Topology View"
+              allow="clipboard-read; clipboard-write"
+            />
+          )}
+          {activeView === "quickaccess" && (
+            <iframe
+              src={project.dashy}
+              className="w-full h-full border-0"
+              title="Quick Access Dashboard"
+            />
+          )}
+        </div>
+      )}
     </div>
   );
 }
