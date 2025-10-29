@@ -144,21 +144,68 @@ export default function ProjectDetail() {
               <p className="text-slate-300 leading-relaxed mb-6">
                 {project.description}
               </p>
-              <a
-                href={project.gettingStarted}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block w-full bg-white/12 hover:bg-white/15 backdrop-blur-xl rounded-lg p-6 border border-white/15 hover:border-green-400/50 transition-all duration-300 text-left group"
-              >
-                <h3 className="text-lg font-semibold text-white mb-3 group-hover:text-green-300 transition-colors duration-300">
-                  Getting Started
-                </h3>
-                <p className="text-slate-400 text-sm">
-                  Continue prompting to add more content and details for this
-                  project. You can ask for documentation, guides, tutorials, or
-                  any other information you need.
-                </p>
-              </a>
+              {project.dashy && project.guacamole ? (
+                <div className="space-y-4">
+                  <div className="flex gap-4 mb-6">
+                    <button
+                      onClick={() => setActiveView("topology")}
+                      className={`flex items-center gap-2 px-6 py-3 rounded-lg font-semibold transition-all duration-300 ${
+                        activeView === "topology"
+                          ? "bg-green-500/20 border border-green-400/50 text-green-300"
+                          : "bg-white/12 border border-white/15 text-white hover:bg-white/15"
+                      }`}
+                    >
+                      <Network className="w-4 h-4" />
+                      Topology View
+                    </button>
+                    <button
+                      onClick={() => setActiveView("quickaccess")}
+                      className={`flex items-center gap-2 px-6 py-3 rounded-lg font-semibold transition-all duration-300 ${
+                        activeView === "quickaccess"
+                          ? "bg-green-500/20 border border-green-400/50 text-green-300"
+                          : "bg-white/12 border border-white/15 text-white hover:bg-white/15"
+                      }`}
+                    >
+                      <Zap className="w-4 h-4" />
+                      Quick Access
+                    </button>
+                  </div>
+
+                  <div className="relative w-full h-[600px] rounded-lg border border-white/15 overflow-hidden bg-black/20">
+                    {activeView === "topology" && (
+                      <iframe
+                        src={project.guacamole}
+                        className="w-full h-full border-0"
+                        title="Topology View"
+                        allow="clipboard-read; clipboard-write"
+                      />
+                    )}
+                    {activeView === "quickaccess" && (
+                      <iframe
+                        src={project.dashy}
+                        className="w-full h-full border-0"
+                        title="Quick Access Dashboard"
+                      />
+                    )}
+                  </div>
+                </div>
+              ) : (
+                <a
+                  href={project.gettingStarted}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block w-full bg-white/12 hover:bg-white/15 backdrop-blur-xl rounded-lg p-6 border border-white/15 hover:border-green-400/50 transition-all duration-300 text-left group"
+                >
+                  <h3 className="text-lg font-semibold text-white mb-3 group-hover:text-green-300 transition-colors duration-300">
+                    Getting Started
+                  </h3>
+                  <p className="text-slate-400 text-sm">
+                    Continue prompting to add more content and details for this
+                    project. You can ask for documentation, guides, tutorials, or
+                    any other information you need.
+                  </p>
+                </a>
+              )}
             </div>
 
             {/* Sections Grid */}
