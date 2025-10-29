@@ -377,6 +377,7 @@ export default function ProjectDetail() {
             title="Exit fullscreen"
           >
             <Minimize className="w-4 h-4" />
+            <span className="text-sm">Exit</span>
           </button>
           {activeView === "topology" && (
             <iframe
