@@ -220,7 +220,8 @@ export default function ProjectDetail() {
                       {activeView === "topology" && (
                         <iframe
                           src={project.guacamole}
-                          className="w-full h-full border-0"
+                          className="w-full h-full border-0 origin-top-left"
+                          style={{ zoom: "50%" }}
                           title="Topology View"
                           allow="clipboard-read; clipboard-write"
                         />
@@ -228,7 +229,8 @@ export default function ProjectDetail() {
                       {activeView === "quickaccess" && (
                         <iframe
                           src={project.dashy}
-                          className="w-full h-full border-0"
+                          className="w-full h-full border-0 origin-top-left"
+                          style={{ zoom: "50%" }}
                           title="Quick Access Dashboard"
                         />
                       )}
