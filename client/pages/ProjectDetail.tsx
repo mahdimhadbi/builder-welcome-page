@@ -73,6 +73,8 @@ const projectInfo = {
     description:
       "Network Access Control and policy management using Clearpass solution.",
     gettingStarted: "https://example.com/clearpass/getting-started",
+    dashy: "http://172.17.2.170:8080/",
+    guacamole: "http://172.17.2.153:8080/guacamole/#/",
     sections: {
       documentation: "https://example.com/clearpass/documentation",
       configuration: "https://example.com/clearpass/configuration",
