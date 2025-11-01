@@ -637,9 +637,15 @@ export default function ProjectDetail() {
                   <h3 className="text-xl font-semibold text-green-300 mb-3">
                     {section.heading}
                   </h3>
-                  <p className="text-slate-300 leading-relaxed">
-                    {section.content}
-                  </p>
+                  {typeof section.content === "string" ? (
+                    <p className="text-slate-300 leading-relaxed">
+                      {section.content}
+                    </p>
+                  ) : (
+                    <div className="text-slate-300">
+                      {section.content}
+                    </div>
+                  )}
                 </div>
               ))}
             </div>
