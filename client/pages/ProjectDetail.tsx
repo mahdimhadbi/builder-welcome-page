@@ -2,6 +2,138 @@ import { useParams, useNavigate } from "react-router-dom";
 import { ArrowLeft, Network, Zap, ExternalLink, Maximize, Minimize } from "lucide-react";
 import { useState } from "react";
 
+const getProjectDocumentation = (projectId: string) => {
+  const docs: Record<string, { title: string; sections: Array<{ heading: string; content: string }> }> = {
+    "wired-technology": {
+      title: "Wired Technology Project",
+      sections: [
+        {
+          heading: "Overview",
+          content:
+            "The Wired Technology project contains different Aruba/HPE switches with various Operating Systems. It is used primarily for technology training and interoperability testing between CX, PVOS, and Comware platforms. The project provides hands-on experience with VSX, IRF (for Comware switches), and VSF (for both Aruba OS and Aruba CX).",
+        },
+        {
+          heading: "Network Architecture",
+          content:
+            "The project features 8325 switches, 5710 HPE switches, 2930M switches for stacking, and 6300M/6300F switches for core routing. All devices are interconnected with redundant links that are either administratively down or blocked by STP until needed.",
+        },
+        {
+          heading: "Connection Methods",
+          content:
+            "Connect to all devices via Console port using Telnet/SSH. Device details and access information are documented in mRemoteNG under the 'Wired Technology' folder. All physical cables and DACs are connected according to the topology documentation.",
+        },
+        {
+          heading: "Important Notes",
+          content:
+            "Be careful to avoid creating network loops. All redundant/stacking links are administratively down or blocked by STP until needed. Refer to the Device List for detailed connection information and transceiver specifications.",
+        },
+      ],
+    },
+    "advanced-wired": {
+      title: "Advanced Wired Technology Project",
+      sections: [
+        {
+          heading: "Overview",
+          content:
+            "The Advanced Wired Project contains an interconnected and redundant topology consisting of 8360, 6200F, 5140, 2930F, and 5940 switches. This topology closely matches the official ACSP/ACSX Certification Training architecture and is ideal for certification learning and complex issue reproduction.",
+        },
+        {
+          heading: "Interoperability Focus",
+          content:
+            "This project is complementary to the Wired Technology Project with full interoperability connections between VSX and other OS variants including VSX-VSF CX, VSX-VSF PVOS, VSX-IRF, VSX Comware standalone, VSX-standalone CX, and VSX-Standalone PVOS.",
+        },
+        {
+          heading: "Access Methods",
+          content:
+            "Connect to all devices via their Console port. Detailed access information is documented in the Device List and available in mRemoteNG under the 'Advanced Wired Project' folder for convenient connection management.",
+        },
+        {
+          heading: "Network Configuration",
+          content:
+            "All physical cables and DACs are connected per the visible topology. Redundant/stacking links are either administratively down or blocked by STP. VLAN Trunk, VLAN 1 (Default None), VLAN 2 (MGMT), VLAN 3 (DATA), and VLAN 251 (MGMT Net) are configured.",
+        },
+      ],
+    },
+    clearpass: {
+      title: "ClearPass Project",
+      sections: [
+        {
+          heading: "Overview",
+          content:
+            "This project is inspired from Aruba ClearPass fundamental and essential training, intended primarily for the ClearPass team. It demonstrates network access control and policy management using ClearPass solution.",
+        },
+        {
+          heading: "Network Connectivity",
+          content:
+            "VLAN 2 (172.17.2.x/24, GW 172.17.2.254) is used for connectivity from VM/Software to the lab network. Static IP addresses are reserved on the Assignments sheet. The project includes 2930F switches for POE support to APs.",
+        },
+        {
+          heading: "Infrastructure",
+          content:
+            "The topology features Mobility Controllers (7210 and 7024), dedicated ClearPass servers (4 on version 6.9.0 and 4 on version 6.11.1), WiFi host client, and AD/DNS/DHCP servers. All components are connected to TOR1-VSF to reach the virtual environment.",
+        },
+        {
+          heading: "System Access",
+          content:
+            "Find system details in the Device List (VMs tab). All devices can be accessed via their respective console ports or management interfaces documented in the project.",
+        },
+      ],
+    },
+    "wireless-aos": {
+      title: "Wireless AOS Project",
+      sections: [
+        {
+          heading: "Overview",
+          content:
+            "The Wireless AOS Project combines former Wireless L1/L2 and Training Projects. It contains a wireless topology with numerous MMs, Controllers, APs, wireless clients, and related software interconnected by PoE+ capable core switches. Designed for engineers working with wireless technology and customer issue reproduction.",
+        },
+        {
+          heading: "Core Architecture",
+          content:
+            "Features a 5406Rzl2 switch (W-SW-1-AOS) at the core where Mobility Conductors and Controllers are directly connected. Provides PoE+ power to wireless APs and connects to virtual environment with dedicated ClearPass, Airwave, NPS, and DHCP servers.",
+        },
+        {
+          heading: "VLAN Configuration",
+          content:
+            "VLAN 100-120 dedicated for this project. VLAN 2 for management connectivity. VLAN 1590 for simplified access to clients/servers. Specific VLAN assignments: MMs (100), Controllers 1-5 (101-105), APs (106-110), RAP (110), Clients (111-118), HW MM (119), Servers (120).",
+        },
+        {
+          heading: "System Access",
+          content:
+            "Access systems via mRemoteNG under 'WLAN project - AOS' folder. Check Device List for IPs and SSH/RDP details. Standard lab credentials apply (note: some wireless devices use 'aruba123' instead of 'Aruba123!').",
+        },
+      ],
+    },
+    "wireless-iap": {
+      title: "Wireless IAP Project",
+      sections: [
+        {
+          heading: "Overview",
+          content:
+            "The Wireless IAP Project is designed for engineers working with wireless technology. It contains a wireless topology with multiple IAP Clusters, MMs, APs, wireless clients, and related software interconnected by PoE+ capable switches with Aruba Central integration.",
+        },
+        {
+          heading: "Core Infrastructure",
+          content:
+            "Features a single 5406 Switch (W-sw-2-IAP) at the core where multiple IAPs are connected via module C. Connected to virtual environment with dedicated ClearPass, Airwave, NPS, and DHCP servers for comprehensive wireless management.",
+        },
+        {
+          heading: "VLAN Configuration",
+          content:
+            "VLAN 30-40 dedicated for this project. Cluster 1 (8.10.x) on VLAN 30, Cluster 2 (8.11.x) on VLAN 31, Cluster 3 (8.6.x) on VLAN 32. DHCP configured in switch for VLANs 30-35, external DHCP (10.10.40.10) for VLANs 36-39. VLAN 40 reserved for ClearPass/Test Users.",
+        },
+        {
+          heading: "System Access",
+          content:
+            "Access systems via mRemoteNG under 'WLAN project - IAP' folder. Check Device List for IPs and connection details. Wireless clients available with USB WLAN NICs passed through from ESX hosts.",
+        },
+      ],
+    },
+  };
+
+  return docs[projectId] || null;
+};
+
 const projectInfo = {
   "quick-access": {
     name: "Quick access",
