@@ -12,6 +12,18 @@ const getProjectDocumentation = (projectId: string) => {
           content: "The Wired technology contains different Aruba/HPE switches with different OS. It would be used mostly for technology training purposes but also can be used by engineers for interoperability testing purposes between CX/PVOS and Comware. The aim of this project is to gain practice on almost all wired supported technologies like VSX, IRF for Comware switches, VSF for both Aruba OS and Aruba CX.",
         },
         {
+          heading: "Topology Diagram",
+          content: (
+            <div className="rounded-lg overflow-hidden border border-white/15 bg-black/20">
+              <img
+                src="https://cdn.builder.io/api/v1/image/assets%2Fe38be570c9fa4db4bf5ac93e31effdc0%2Fe985ef7fdfd34a8e82f26957eb81beba?format=webp&width=800"
+                alt="Wired Technology Project Topology"
+                className="w-full h-auto object-contain"
+              />
+            </div>
+          ),
+        },
+        {
           heading: "Access Methods",
           content: "The preferred method to connect to all the devices should be via their Console port, as documented in the Device List and found in mRemoteNG under the 'Wired Technology' folder.",
         },
