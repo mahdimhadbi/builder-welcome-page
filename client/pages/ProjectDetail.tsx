@@ -120,7 +120,7 @@ const getProjectDocumentation = (projectId: string) => {
         {
           heading: "Topology Diagram",
           content: (
-            <div className="rounded-lg overflow-hidden border border-white/15 bg-black/20">
+            <div className="rounded-lg overflow-hidden border border-white/15" style={{ backgroundColor: "#0E0E0E" }}>
               <img
                 src="https://cdn.builder.io/api/v1/image/assets%2Fe38be570c9fa4db4bf5ac93e31effdc0%2F1fb260ccf31949a1894e00ff95006c99?format=webp&width=800"
                 alt="ClearPass Project Topology"
