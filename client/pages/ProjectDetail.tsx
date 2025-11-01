@@ -118,6 +118,18 @@ const getProjectDocumentation = (projectId: string) => {
           content: "This project is inspired from the Aruba ClearPass fundamental and essential training and is intended primarily for use by the ClearPass team.",
         },
         {
+          heading: "Topology Diagram",
+          content: (
+            <div className="rounded-lg overflow-hidden border border-white/15 bg-black/20">
+              <img
+                src="https://cdn.builder.io/api/v1/image/assets%2Fe38be570c9fa4db4bf5ac93e31effdc0%2F1fb260ccf31949a1894e00ff95006c99?format=webp&width=800"
+                alt="ClearPass Project Topology"
+                className="w-full h-auto object-contain"
+              />
+            </div>
+          ),
+        },
+        {
           heading: "Network Connectivity",
           content: "VLAN 2 (172.17.2.x/24, GW 172.17.2.254) is used for connectivity from the VM/Software to the lab network. Static IP addresses are reserved on the Assignments sheet. You can find a list of software and IPs details on the Device List (wired for switches and VM tab for the list of software and it's details).",
         },
