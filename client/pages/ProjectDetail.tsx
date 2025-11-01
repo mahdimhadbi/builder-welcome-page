@@ -69,6 +69,18 @@ const getProjectDocumentation = (projectId: string) => {
           content: "The Advanced Wired Project contains an interconnected and redundant topology consisting of 8360, 6200F, 5140, 2930F and 5940 switches, interconnected in a way that closely matches the topology of the official ACSP/ACSX Certification Trainings. This Project is ideal for certification learning and complex issue reproduction. This project is complementary with the Wired Technology Project, in way that we have a full sort of interoperability connection between VSX and other OS that may include VSX-VSF CX, VSX-VSF PVOS, VSX-IRF, VSX Comware standalone, VSX-standalone CX, VSX-Standalone PVOS.",
         },
         {
+          heading: "Topology Diagram",
+          content: (
+            <div className="rounded-lg overflow-hidden border border-white/15 bg-black/20">
+              <img
+                src="https://cdn.builder.io/api/v1/image/assets%2Fe38be570c9fa4db4bf5ac93e31effdc0%2F906e84f76623476a9120be98d13c6cf2?format=webp&width=800"
+                alt="Advanced Wired Project Topology"
+                className="w-full h-auto object-contain"
+              />
+            </div>
+          ),
+        },
+        {
           heading: "Access Methods",
           content: "The preferred method to connect to all the devices should be via their Console port, as documented in the Device List and found in mRemoteNG under the 'Advanced Wired Project' folder.",
         },
