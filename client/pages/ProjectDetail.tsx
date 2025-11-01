@@ -14,7 +14,7 @@ const getProjectDocumentation = (projectId: string) => {
         {
           heading: "Topology Diagram",
           content: (
-            <div className="rounded-lg overflow-hidden border border-white/15 bg-black/20">
+            <div className="rounded-lg overflow-hidden border border-white/15" style={{ backgroundColor: "#0E0E0E" }}>
               <img
                 src="https://cdn.builder.io/api/v1/image/assets%2Fe38be570c9fa4db4bf5ac93e31effdc0%2Fe985ef7fdfd34a8e82f26957eb81beba?format=webp&width=800"
                 alt="Wired Technology Project Topology"
