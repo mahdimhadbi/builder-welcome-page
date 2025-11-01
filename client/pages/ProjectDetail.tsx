@@ -3,29 +3,49 @@ import { ArrowLeft, Network, Zap, ExternalLink, Maximize, Minimize } from "lucid
 import { useState } from "react";
 
 const getProjectDocumentation = (projectId: string) => {
-  const docs: Record<string, { title: string; sections: Array<{ heading: string; content: string }> }> = {
+  const docs: Record<string, { title: string; sections: Array<{ heading: string; content: string | React.ReactNode }> }> = {
     "wired-technology": {
       title: "Wired Technology Project",
       sections: [
         {
           heading: "Overview",
-          content:
-            "The Wired Technology project contains different Aruba/HPE switches with various Operating Systems. It is used primarily for technology training and interoperability testing between CX, PVOS, and Comware platforms. The project provides hands-on experience with VSX, IRF (for Comware switches), and VSF (for both Aruba OS and Aruba CX).",
+          content: "The Wired technology contains different Aruba/HPE switches with different OS. It would be used mostly for technology training purposes but also can be used by engineers for interoperability testing purposes between CX/PVOS and Comware. The aim of this project is to gain practice on almost all wired supported technologies like VSX, IRF for Comware switches, VSF for both Aruba OS and Aruba CX.",
         },
         {
-          heading: "Network Architecture",
-          content:
-            "The project features 8325 switches, 5710 HPE switches, 2930M switches for stacking, and 6300M/6300F switches for core routing. All devices are interconnected with redundant links that are either administratively down or blocked by STP until needed.",
-        },
-        {
-          heading: "Connection Methods",
-          content:
-            "Connect to all devices via Console port using Telnet/SSH. Device details and access information are documented in mRemoteNG under the 'Wired Technology' folder. All physical cables and DACs are connected according to the topology documentation.",
+          heading: "Access Methods",
+          content: "The preferred method to connect to all the devices should be via their Console port, as documented in the Device List and found in mRemoteNG under the 'Wired Technology' folder.",
         },
         {
           heading: "Important Notes",
-          content:
-            "Be careful to avoid creating network loops. All redundant/stacking links are administratively down or blocked by STP until needed. Refer to the Device List for detailed connection information and transceiver specifications.",
+          content: "• All physical cables and DACs are connected as per visible in the topology and documented in details of connection for each switch.\n• All redundant/stacking links are either administratively down or blocked by STP until needed.\n• Please be careful and avoid creating loops on the network!",
+        },
+        {
+          heading: "Network Devices",
+          content: "C03U26-8325-1: 8325-48Y8C (10.202.156.20:2318) | C03U27-8325-2: 8325-48Y8C (10.202.156.20:2319) | C03U29-5710: HPE 5710 24XGT (10.202.156.20:2321) | C03U30-5710: HPE 5710 24XGT (10.202.156.20:2322) | C03U24-2930M: ARUBA 2930M (10.202.156.20:2316) | C03U25-2930M: ARUBA 2930M (10.202.156.20:2317) | C03U23-6300M: Aruba 6300M (10.202.156.20:2351) | C03U22-6300M: Aruba 6300M (10.202.156.20:2352) | C03U31-6300F-1: Aruba 6300F (10.202.156.20:2305) | C03U32-6300F-2: Aruba 6300F (10.202.156.20:2306) | C03U28.7210: Aruba 7210 MC (10.202.156.20:2320) | Management PC: Windows Server 2019 (172.17.2.67 RDP) | Wired-Client-01: Windows 10 (172.17.2.97) | Wired-Client-02: Windows 10 (172.17.2.94)",
+        },
+        {
+          heading: "8325 Switches Interfaces",
+          content: "1/1/1: 10GbE links to 5710 Switches | 1/1/2: 1GbE links to 2930M Switches | 1/1/3: 1GbE links to 2930M Switches | 1/1/4: 1GbE links to 6300M Switches | 1/1/5: 10GbE-T to Mobility controller | 1/1/45-46: 2x 25G Uplink to CORE router (6300F-1 & 6300F-2) | 1/1/55-56: 100GbE-QSFP-DAC for VSX ISL | MGMT: Management Port connected to TOR1-VSF switch",
+        },
+        {
+          heading: "5710 Switches Interfaces",
+          content: "FGx/0/25-26: 40GbE SFP28-DAC for IRF Link | Ten1/0/1-TG2/0/1 (lag1): Uplink to 8325 Switches | MGMT: Management Port connected to TOR1-VSF switch",
+        },
+        {
+          heading: "2930M Switches Configuration",
+          content: "22-23: 2x1GbE for trunk (trk1) ISL | 1-2: 2x1Gbe Uplink to 8325 Switches VSX | 24: Management Port connected to TOR1-VSF switch",
+        },
+        {
+          heading: "6300M Switches Configuration",
+          content: "27-28: 2x50GbE-DAC for VSF | x/1/26: 2x10Gbe transceivers for uplink to VSX 60 | 24: Management Port connected to TOR1-VSF switch",
+        },
+        {
+          heading: "6300F Switches Configuration",
+          content: "1/1/27-28: 2x 50G ISL between core routers | 1/1/2025: 25G downlink to C03U26-8325-1 | 1/1/2026: 25G downlink to C03U27-8325-2 | MGMT: Management Port connected to TOR1-VSF switch",
+        },
+        {
+          heading: "VLAN Configuration",
+          content: "VLAN Trunk | VLAN 1: Default None | VLAN 2: MGMT 172.17.2.0/24 | VLAN 3: DATA 172.17.3.0/24",
         },
       ],
     },
@@ -34,23 +54,35 @@ const getProjectDocumentation = (projectId: string) => {
       sections: [
         {
           heading: "Overview",
-          content:
-            "The Advanced Wired Project contains an interconnected and redundant topology consisting of 8360, 6200F, 5140, 2930F, and 5940 switches. This topology closely matches the official ACSP/ACSX Certification Training architecture and is ideal for certification learning and complex issue reproduction.",
-        },
-        {
-          heading: "Interoperability Focus",
-          content:
-            "This project is complementary to the Wired Technology Project with full interoperability connections between VSX and other OS variants including VSX-VSF CX, VSX-VSF PVOS, VSX-IRF, VSX Comware standalone, VSX-standalone CX, and VSX-Standalone PVOS.",
+          content: "The Advanced Wired Project contains an interconnected and redundant topology consisting of 8360, 6200F, 5140, 2930F and 5940 switches, interconnected in a way that closely matches the topology of the official ACSP/ACSX Certification Trainings. This Project is ideal for certification learning and complex issue reproduction. This project is complementary with the Wired Technology Project, in way that we have a full sort of interoperability connection between VSX and other OS that may include VSX-VSF CX, VSX-VSF PVOS, VSX-IRF, VSX Comware standalone, VSX-standalone CX, VSX-Standalone PVOS.",
         },
         {
           heading: "Access Methods",
-          content:
-            "Connect to all devices via their Console port. Detailed access information is documented in the Device List and available in mRemoteNG under the 'Advanced Wired Project' folder for convenient connection management.",
+          content: "The preferred method to connect to all the devices should be via their Console port, as documented in the Device List and found in mRemoteNG under the 'Advanced Wired Project' folder.",
         },
         {
-          heading: "Network Configuration",
-          content:
-            "All physical cables and DACs are connected per the visible topology. Redundant/stacking links are either administratively down or blocked by STP. VLAN Trunk, VLAN 1 (Default None), VLAN 2 (MGMT), VLAN 3 (DATA), and VLAN 251 (MGMT Net) are configured.",
+          heading: "Important Notes",
+          content: "• All physical cables and DACs are connected as per visible in the below topology and documented in details of connection for each switch.\n• All redundant/stacking links are either administratively down or blocked by STP until needed.\n• Please be careful and avoid creating loops on the network!",
+        },
+        {
+          heading: "Network Devices",
+          content: "AR03U23-8525: 8325-48Y8C (172.16.16.14:2310) | AR03U22-8525: 8325-48Y8C (172.16.16.14:2309) | AR03U19-6300M: 6300M 24-port (172.16.16.14:2306) | AR03U18-6300M: 6300M 24-port (172.16.16.14:2307) | AR03U21-5940: 5940 48SFP+ 6QSFP+ (172.16.16.14:2321) | AR03U20-5940: 5940 48SFP+ 6QSFP+ (172.16.16.14:2324) | AR03U17-2530-OOBM: 2530-24G (172.17.15.6 SSH) | RouterA: AOS-CX Virtual (172.17.16.41 SSH) | RouterB: AOS-CX Virtual (172.17.16.42 SSH) | RouterC: AOS-CX Virtual (172.17.16.43 SSH) | MC1: Virtual Mobility Controller | Wired-MGMT-01: Windows Server 2016 (172.17.16.25 RDP) | Wired-Client-01: Windows 10 (172.17.16.26 RDP) | Wired-Client-02: Windows 10 (172.17.16.27 RDP)",
+        },
+        {
+          heading: "8325 Switches Interfaces",
+          content: "1/1/1-1/1/2: 10GbE links to 6300M Switches | 1/1/3-1/1/4: 10GbE links to 5940 Switches | 1/1/5: Link to virtual Mobility Controller | 1/1/7: Link to virtual AOS-CX Routers | 1/1/45: 1GbE link for VSX Keepalive | 1/1/46-48: 10GbE-SFP+-DAC for VSX ISL | MGMT: Management Port connected to OOBM Switch",
+        },
+        {
+          heading: "6300M Switches Interfaces",
+          content: "1/1/1: Link to MGMT PC 1 | 1/1/3: Link to Client PC 1 | 1/1/25-26: Uplink to 8325 Switches | 1/1/27-28: 10GbE links for VSF ISL",
+        },
+        {
+          heading: "5940 Switches Interfaces",
+          content: "Ten1/1/19-20: 10GbE links for IRF ISL | Ten1/1/23-24: Uplink to 8325 Switches",
+        },
+        {
+          heading: "VLAN Configuration",
+          content: "VLAN Trunk | VLAN 1: Default None | VLAN 2: MGMT 172.17.2.0/24 | VLAN 3: DATA 172.17.3.0/24 | VLAN 251: MGMT Net 10.251.1.0/24",
         },
       ],
     },
@@ -59,23 +91,23 @@ const getProjectDocumentation = (projectId: string) => {
       sections: [
         {
           heading: "Overview",
-          content:
-            "This project is inspired from Aruba ClearPass fundamental and essential training, intended primarily for the ClearPass team. It demonstrates network access control and policy management using ClearPass solution.",
+          content: "This project is inspired from the Aruba ClearPass fundamental and essential training and is intended primarily for use by the ClearPass team.",
         },
         {
           heading: "Network Connectivity",
-          content:
-            "VLAN 2 (172.17.2.x/24, GW 172.17.2.254) is used for connectivity from VM/Software to the lab network. Static IP addresses are reserved on the Assignments sheet. The project includes 2930F switches for POE support to APs.",
+          content: "VLAN 2 (172.17.2.x/24, GW 172.17.2.254) is used for connectivity from the VM/Software to the lab network. Static IP addresses are reserved on the Assignments sheet. You can find a list of software and IPs details on the Device List (wired for switches and VM tab for the list of software and it's details).",
         },
         {
-          heading: "Infrastructure",
-          content:
-            "The topology features Mobility Controllers (7210 and 7024), dedicated ClearPass servers (4 on version 6.9.0 and 4 on version 6.11.1), WiFi host client, and AD/DNS/DHCP servers. All components are connected to TOR1-VSF to reach the virtual environment.",
+          heading: "Infrastructure Components",
+          content: "TOR1-VSF: 6200F Switch with POE+ | 2930F Switches: Provide POE for APs | Mobility Controllers: 7210 and 7024 | ClearPass Servers: 4x version 6.9.0, 4x version 6.11.1 | Virtual Servers: WiFi host client, AD/DNS/DHCP server | Network Access Point: Instant Access point (iAP) connectivity",
         },
         {
-          heading: "System Access",
-          content:
-            "Find system details in the Device List (VMs tab). All devices can be accessed via their respective console ports or management interfaces documented in the project.",
+          heading: "VLAN Configuration",
+          content: "Gateway: always .254 | VLAN 1590: TUN MGMT/OOBM (10.202.156.0/22) | VLAN 2: MGMT (172.17.2.0/24) | VLAN 10: CLEARPASS (171.17.10.0/24)",
+        },
+        {
+          heading: "Virtual Servers",
+          content: "ClearPass 6.11 Servers: M 172.17.2.131, D 172.17.10.131 | ClearPass 6.9 Servers: M 172.17.2.133, D 172.17.10.133 | ClearPass 6.11 Monitoring: M 172.17.2.132, D 172.17.10.132 | Windows 10 Management: 172.17.2.2 | Ubuntu Client: NIC1 172.17.2.138, NIC2 172.17.10.138 | Windows 10 Wired-1: NIC1 172.17.2.136, NIC2 172.17.10.136 | Windows 11 Wired-2: NIC1 172.17.2.137, NIC2 172.17.10.137 | Windows 10 WiFi Host: M 172.17.2.138, NIC1 172.17.2.138 | Server 2016: NIC1 172.17.2.135, NIC2 172.17.10.135",
         },
       ],
     },
@@ -84,23 +116,31 @@ const getProjectDocumentation = (projectId: string) => {
       sections: [
         {
           heading: "Overview",
-          content:
-            "The Wireless AOS Project combines former Wireless L1/L2 and Training Projects. It contains a wireless topology with numerous MMs, Controllers, APs, wireless clients, and related software interconnected by PoE+ capable core switches. Designed for engineers working with wireless technology and customer issue reproduction.",
+          content: "The Wireless AOS Project (former Wireless L1/L2 and Training Projects combined) contains a wireless topology with numerous MMs, Controllers, APs, Wireless Clients, and related software interconnected by PoE+ capable core switches. The Project is intended primarily to meet the needs of the engineers working with wireless technology and should be suitable to reproduce both simple and complex customer issues, as well as provide training when needed.",
         },
         {
           heading: "Core Architecture",
-          content:
-            "Features a 5406Rzl2 switch (W-SW-1-AOS) at the core where Mobility Conductors and Controllers are directly connected. Provides PoE+ power to wireless APs and connects to virtual environment with dedicated ClearPass, Airwave, NPS, and DHCP servers.",
+          content: "Features a 5406Rzl2 switch at the core (W-SW-1-AOS), where the Mobility Conductors and many Controllers are directly connected. The 5406Rzl2 chassis contains multiples modules, which provides PoE+ power to the Wireless APs connected there and connected to the virtual environment where we do have dedicated ClearPass/airwave and NPS and DHCP server.",
         },
         {
-          heading: "VLAN Configuration",
-          content:
-            "VLAN 100-120 dedicated for this project. VLAN 2 for management connectivity. VLAN 1590 for simplified access to clients/servers. Specific VLAN assignments: MMs (100), Controllers 1-5 (101-105), APs (106-110), RAP (110), Clients (111-118), HW MM (119), Servers (120).",
+          heading: "Virtual Environment",
+          content: "Wireless Clients: Available via Virtual Environment with USB WLAN NICs. Virtual Servers: Server 2016, NPS/DHCP, AO Server1.aos, ClearPass 11, Airwave, Virtual Mobility Controllers, Virtual WLAN Clients (Windows 10 and Linux).",
         },
         {
-          heading: "System Access",
-          content:
-            "Access systems via mRemoteNG under 'WLAN project - AOS' folder. Check Device List for IPs and SSH/RDP details. Standard lab credentials apply (note: some wireless devices use 'aruba123' instead of 'Aruba123!').",
+          heading: "VLAN Configuration Details",
+          content: "VLAN 100 (10.10.100.0/24): MMs | VLAN 101 (10.10.101.0/24): Controllers 1 | VLAN 102 (10.10.102.0/24): Controllers 2 | VLAN 103 (10.10.103.0/24): Controllers 3 | VLAN 104 (10.10.104.0/24): Controllers 4 | VLAN 105 (10.10.105.0/24): Controllers 5 | VLAN 106 (10.10.106.0/24): APs | VLAN 107 (10.10.107.0/24): APs | VLAN 108-109: APs | VLAN 110 (10.10.110.0/24): APs RAP | VLAN 111-118 (10.10.111-118.0/24): Clients network | VLAN 119 (10.10.119.0/24): Hardware MM | VLAN 120 (10.10.120.0/24): Servers",
+        },
+        {
+          heading: "Important VLAN Notes",
+          content: "No DHCP in 100-105, 119 and 120 | Local DHCP server preconfigured in switch for VLAN 106 | Use DHCP server (10.10.100.10) for rest VLANs 107-118 | All VLANs should be defined in switches | 10.10.x.1-4 range is reserved. 10.10.x.1 for Gateway (W-SW1-AOS)",
+        },
+        {
+          heading: "Wireless Clients",
+          content: "WLAN-Client-1: Windows10-aosuser1.aos (172.17.2.66 / 10.202.156.64) | WLAN-Client-2: Ubunto_wifiuser (172.17.2.88 / 10.202.156.60) | Note: For Android/iOS, engineers test with their own smartphones",
+        },
+        {
+          heading: "Wireless Virtual Servers",
+          content: "NPS/DHCP For Clients: aosserver1.aos (172.17.2.120 / 10.202.156.61, Data: 10.10.100.10) | ClearPass10: aosclearpass.aos (172.17.2.112 / 10.202.156.60, Data: 10.10.40.112) | Airwave: aosairwave.aos (172.17.2.113 / 10.202.156.60, Data: 10.10.100.114)",
         },
       ],
     },
@@ -109,23 +149,31 @@ const getProjectDocumentation = (projectId: string) => {
       sections: [
         {
           heading: "Overview",
-          content:
-            "The Wireless IAP Project is designed for engineers working with wireless technology. It contains a wireless topology with multiple IAP Clusters, MMs, APs, wireless clients, and related software interconnected by PoE+ capable switches with Aruba Central integration.",
+          content: "The Wireless IAP Project (former Wireless L1/L2 and Training Projects combined) contains a wireless topology with numerous MMs, APs, Wireless Clients, and related software interconnected by PoE+ capable switches. There is also IAP Clusters, and a few APs managed in Aruba Central. The Project is intended primarily to meet the needs of the engineers working with wireless technology and should be suitable to reproduce both simple and complex customer issues, as well as provide training when needed.",
         },
         {
           heading: "Core Infrastructure",
-          content:
-            "Features a single 5406 Switch (W-sw-2-IAP) at the core where multiple IAPs are connected via module C. Connected to virtual environment with dedicated ClearPass, Airwave, NPS, and DHCP servers for comprehensive wireless management.",
+          content: "Features a single 5406 Switch at the core (W-sw-2-IAP), where multiple IAPs are connected through module C. The W-SW2-IAP is also connected to the virtual environment where we do have dedicated ClearPass/airwave and NPS and DHCP server. Virtual Mobility controller can also be accessed.",
         },
         {
-          heading: "VLAN Configuration",
-          content:
-            "VLAN 30-40 dedicated for this project. Cluster 1 (8.10.x) on VLAN 30, Cluster 2 (8.11.x) on VLAN 31, Cluster 3 (8.6.x) on VLAN 32. DHCP configured in switch for VLANs 30-35, external DHCP (10.10.40.10) for VLANs 36-39. VLAN 40 reserved for ClearPass/Test Users.",
+          heading: "Virtual Environment",
+          content: "Servers: Server 2016 Management PC, NPS/DHCP, AO Server1.aos, ClearPass 11, Airwave, Virtual Mobility Controllers/Conductors, Virtual WLAN Clients (Windows19, Linux), Admin consoles.",
         },
         {
-          heading: "System Access",
-          content:
-            "Access systems via mRemoteNG under 'WLAN project - IAP' folder. Check Device List for IPs and connection details. Wireless clients available with USB WLAN NICs passed through from ESX hosts.",
+          heading: "VLAN Configuration Details",
+          content: "VLAN 30 (10.10.30.0/24): Cluster 1 (8.10.x) APs: 3xx,5xx,6xx | VLAN 31 (10.10.31.0/24): Cluster 2 (8.11.x) APs: 3xx | VLAN 32 (10.10.32.0/24): Cluster 3 (8.6.x) APs: 2xx,3xx | VLAN 33 (10.10.33.0/24): IAP VPN controller | VLAN 34 (10.10.34.0/24): Other or needed for future | VLAN 35 (10.10.35.0/24): Other or needed for future | VLAN 36-39 (10.10.36-39.0/24): Client's network or other | VLAN 40 (10.10.40.0/24): ClearPass/Test Users",
+        },
+        {
+          heading: "Important VLAN Notes",
+          content: "Network address 10.10.x.1-10 range is reserved. 10.10.x.1 for Gateway (W-SW2-IAP), 10.10.x.9 for VC IP | For VLANs 30-35: DHCP configured and served in Switch | For VLANs 36-39: External DHCP server (10.10.40.10) dedicated for IAP Team | No DHCP server in VLAN 40",
+        },
+        {
+          heading: "Wireless Clients",
+          content: "WLAN-Client-1: Windows10-1.iapuser1.iap (172.17.2.32 / 10.202.156.64) | WLAN-Client-2: Ubunto.ipauser2.iap (172.17.2.88 / 10.202.156.60) | Note: For Android/iOS, engineers test with their own smartphones if necessary",
+        },
+        {
+          heading: "Wireless Servers",
+          content: "NPS/DHCP For Clients: iapserver1.iap (172.17.2.119 / 10.202.156.68, Data: 10.10.40.10) | ClearPass10: iapclearpass.iap (172.17.2.111 / 10.202.156.60, Data: 10.10.40.113) | Airwave: iapairwave.iap (172.17.2.114 / 10.202.156.60, Data: 10.10.40.114)",
         },
       ],
     },
