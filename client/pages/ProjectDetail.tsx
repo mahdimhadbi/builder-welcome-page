@@ -102,6 +102,7 @@ export default function ProjectDetail() {
     "topology"
   );
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [showDocumentation, setShowDocumentation] = useState(false);
 
   const project = projectInfo[projectId as keyof typeof projectInfo];
 
