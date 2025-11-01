@@ -200,6 +200,18 @@ const getProjectDocumentation = (projectId: string) => {
           content: "The Wireless IAP Project (former Wireless L1/L2 and Training Projects combined) contains a wireless topology with numerous MMs, APs, Wireless Clients, and related software interconnected by PoE+ capable switches. There is also IAP Clusters, and a few APs managed in Aruba Central. The Project is intended primarily to meet the needs of the engineers working with wireless technology and should be suitable to reproduce both simple and complex customer issues, as well as provide training when needed.",
         },
         {
+          heading: "Topology Diagram",
+          content: (
+            <div className="rounded-lg overflow-hidden border border-white/15 bg-black/20">
+              <img
+                src="https://cdn.builder.io/api/v1/image/assets%2Fe38be570c9fa4db4bf5ac93e31effdc0%2F85bca59cb5e54a6e881fce74fd4b0b07?format=webp&width=800"
+                alt="Wireless IAP Project Topology"
+                className="w-full h-auto object-contain"
+              />
+            </div>
+          ),
+        },
+        {
           heading: "Core Infrastructure",
           content: "Features a single 5406 Switch at the core (W-sw-2-IAP), where multiple IAPs are connected through module C. The W-SW2-IAP is also connected to the virtual environment where we do have dedicated ClearPass/airwave and NPS and DHCP server. Virtual Mobility controller can also be accessed.",
         },
