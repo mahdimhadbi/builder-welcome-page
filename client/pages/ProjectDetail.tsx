@@ -507,6 +507,36 @@ export default function ProjectDetail() {
             </div>
           </div>
         </div>
+
+        {/* Documentation Section */}
+        {showDocumentation && getProjectDocumentation(projectId) && (
+          <div className="mt-8 backdrop-blur-xl bg-white/12 rounded-2xl p-8 border border-white/15">
+            <div className="flex justify-between items-center mb-6">
+              <h2 className="text-2xl font-bold text-white">
+                {getProjectDocumentation(projectId)?.title}
+              </h2>
+              <button
+                onClick={() => setShowDocumentation(false)}
+                className="text-slate-400 hover:text-white transition-colors duration-300"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="space-y-6">
+              {getProjectDocumentation(projectId)?.sections.map((section, idx) => (
+                <div key={idx}>
+                  <h3 className="text-xl font-semibold text-green-300 mb-3">
+                    {section.heading}
+                  </h3>
+                  <p className="text-slate-300 leading-relaxed">
+                    {section.content}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Fullscreen Iframe */}
