@@ -155,6 +155,18 @@ const getProjectDocumentation = (projectId: string) => {
           content: "The Wireless AOS Project (former Wireless L1/L2 and Training Projects combined) contains a wireless topology with numerous MMs, Controllers, APs, Wireless Clients, and related software interconnected by PoE+ capable core switches. The Project is intended primarily to meet the needs of the engineers working with wireless technology and should be suitable to reproduce both simple and complex customer issues, as well as provide training when needed.",
         },
         {
+          heading: "Topology Diagram",
+          content: (
+            <div className="rounded-lg overflow-hidden border border-white/15 bg-black/20">
+              <img
+                src="https://cdn.builder.io/api/v1/image/assets%2Fe38be570c9fa4db4bf5ac93e31effdc0%2Faa56b29e050b4c12b481b16b12533a36?format=webp&width=800"
+                alt="Wireless AOS Project Topology"
+                className="w-full h-auto object-contain"
+              />
+            </div>
+          ),
+        },
+        {
           heading: "Core Architecture",
           content: "Features a 5406Rzl2 switch at the core (W-SW-1-AOS), where the Mobility Conductors and many Controllers are directly connected. The 5406Rzl2 chassis contains multiples modules, which provides PoE+ power to the Wireless APs connected there and connected to the virtual environment where we do have dedicated ClearPass/airwave and NPS and DHCP server.",
         },
