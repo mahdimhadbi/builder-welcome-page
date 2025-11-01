@@ -404,20 +404,18 @@ export default function ProjectDetail() {
 
             {/* Sections Grid */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {/* DOCUMENTATION CARD - Links to project.sections.documentation URL */}
-              <a
-                href={project.sections.documentation}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="backdrop-blur-xl bg-white/12 rounded-2xl p-6 border border-white/15 hover:bg-white/15 hover:border-green-400/50 transition-all duration-300 block cursor-pointer"
+              {/* DOCUMENTATION CARD */}
+              <button
+                onClick={() => setShowDocumentation(!showDocumentation)}
+                className="backdrop-blur-xl bg-white/12 rounded-2xl p-6 border border-white/15 hover:bg-white/15 hover:border-green-400/50 transition-all duration-300 cursor-pointer text-left"
               >
                 <h3 className="text-lg font-semibold text-white mb-2">
                   Documentation
                 </h3>
                 <p className="text-slate-400 text-sm">
-                  Detailed documentation and technical references
+                  {showDocumentation ? "Hide project details" : "View detailed project documentation and architecture"}
                 </p>
-              </a>
+              </button>
 
               {/* CONFIGURATION GUIDES CARD - Links to project.sections.configuration URL */}
               <a
