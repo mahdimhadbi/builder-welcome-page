@@ -423,7 +423,24 @@ const getProjectDocumentation = (projectId: string) => {
         },
         {
           heading: "VLAN Configuration Details",
-          content: "VLAN 30 (10.10.30.0/24): Cluster 1 (8.10.x) APs: 3xx,5xx,6xx | VLAN 31 (10.10.31.0/24): Cluster 2 (8.11.x) APs: 3xx | VLAN 32 (10.10.32.0/24): Cluster 3 (8.6.x) APs: 2xx,3xx | VLAN 33 (10.10.33.0/24): IAP VPN controller | VLAN 34 (10.10.34.0/24): Other or needed for future | VLAN 35 (10.10.35.0/24): Other or needed for future | VLAN 36-39 (10.10.36-39.0/24): Client's network or other | VLAN 40 (10.10.40.0/24): ClearPass/Test Users",
+          content: (
+            <TableComponent
+              headers={["ID", "VLAN Name", "Subnet", "Gateway", "Description", "Up Switch / Ports", "Hostname (VC)"]}
+              rows={[
+                ["30", "VLAN 30", "10.10.30.0/24", "10.10.30.1 on W-SW-2-IAP", "Cluster 1 (version 8.10.x) APs: 3xx,5xx,6xx", "W-SW2-IAP / C2-C5", "IAP1.iap"],
+                ["31", "VLAN 31", "10.10.31.0/24", "10.10.31.1 on W-SW-2-IAP", "Cluster 2 (version 8.11.x) APs: 3xx", "W-SW2-IAP / C6-C9", "IAP2.iap"],
+                ["32", "VLAN 32", "10.10.32.0/24", "10.10.32.1 on W-SW-2-IAP", "Cluster 3 (version 8.6.x) APs: 2xx,3xx", "W-SW2-IAP / C10-C13", "IAP3.iap"],
+                ["33", "VLAN 33", "10.10.33.0/24", "10.10.33.1 on W-SW-2-IAP", "IAP VPN controller", "", ""],
+                ["34", "VLAN 34", "10.10.34.0/24", "10.10.34.1 on W-SW-2-IAP", "other or needed for future", "", ""],
+                ["35", "VLAN 35", "10.10.35.0/24", "10.10.35.1 on W-SW-2-IAP", "other or needed for future", "", ""],
+                ["36", "VLAN 36", "10.10.36.0/24", "10.10.36.1 on W-SW-2-IAP", "Client's network or other", "", ""],
+                ["37", "VLAN 37", "10.10.37.0/24", "10.10.37.1 on W-SW-2-IAP", "Client's network or other", "", ""],
+                ["38", "VLAN 38", "10.10.38.0/24", "10.10.38.1 on W-SW-2-IAP", "Client's network or other", "", ""],
+                ["39", "VLAN 39", "10.10.39.0/24", "10.10.39.1 on W-SW-2-IAP", "Client's network or other", "", ""],
+                ["40", "VLAN 40", "10.10.40.0/24", "10.10.40.1 on W-SW-2-IAP", "ClearPass/Test Users....", "", ""],
+              ]}
+            />
+          ),
         },
         {
           heading: "Important VLAN Notes",
@@ -431,11 +448,28 @@ const getProjectDocumentation = (projectId: string) => {
         },
         {
           heading: "Wireless Clients",
-          content: "WLAN-Client-1: Windows10-1.iapuser1.iap (172.17.2.32 / 10.202.156.64) | WLAN-Client-2: Ubunto.ipauser2.iap (172.17.2.88 / 10.202.156.60) | Note: For Android/iOS, engineers test with their own smartphones if necessary",
+          content: (
+            <TableComponent
+              headers={["System", "Hostname", "IP Address"]}
+              rows={[
+                ["WLAN-Client-1", "Windows10-1.iapuser1.iap", "172.17.2.32 / 10.202.156.64"],
+                ["WLAN-Client-2", "Ubunto.ipauser2.iap", "172.17.2.88 / 10.202.156.60"],
+              ]}
+            />
+          ),
         },
         {
           heading: "Wireless Servers",
-          content: "NPS/DHCP For Clients: iapserver1.iap (172.17.2.119 / 10.202.156.68, Data: 10.10.40.10) | ClearPass10: iapclearpass.iap (172.17.2.111 / 10.202.156.60, Data: 10.10.40.113) | Airwave: iapairwave.iap (172.17.2.114 / 10.202.156.60, Data: 10.10.40.114)",
+          content: (
+            <TableComponent
+              headers={["System", "Hostname", "MGMT IP Address", "Data ip"]}
+              rows={[
+                ["NPS/DHCP For Clients", "iapserver1.iap", "172.17.2.119 / 10.202.156.68", "10.10.40.10"],
+                ["ClearPass10", "iapclearpass.iap", "172.17.2.111 / 10.202.156.60", "10.10.40.113"],
+                ["Airwave", "iapairwave.iap", "172.17.2.114 / 10.202.156.60", "10.10.40.114"],
+              ]}
+            />
+          ),
         },
       ],
     },
