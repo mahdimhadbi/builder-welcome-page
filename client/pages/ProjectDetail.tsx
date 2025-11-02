@@ -16,7 +16,7 @@ const getProjectDocumentation = (projectId: string) => {
           content: (
             <div className="rounded-lg overflow-hidden border border-white/15" style={{ backgroundColor: "#0E0E0E" }}>
               <img
-                src="https://cdn.builder.io/api/v1/image/assets%2Fe38be570c9fa4db4bf5ac93e31effdc0%2Fe985ef7fdfd34a8e82f26957eb81beba?format=webp&width=800"
+                src="https://cdn.builder.io/api/v1/image/assets%2Fe38be570c9fa4db4bf5ac93e31effdc0%2F680b05998af640308e066a1a14ec064d?format=webp&width=800"
                 alt="Wired Technology Project Topology"
                 className="w-full h-auto object-contain"
               />
@@ -73,7 +73,7 @@ const getProjectDocumentation = (projectId: string) => {
           content: (
             <div className="rounded-lg overflow-hidden border border-white/15" style={{ backgroundColor: "#0E0E0E" }}>
               <img
-                src="https://cdn.builder.io/api/v1/image/assets%2Fe38be570c9fa4db4bf5ac93e31effdc0%2F906e84f76623476a9120be98d13c6cf2?format=webp&width=800"
+                src="https://cdn.builder.io/api/v1/image/assets%2Fe38be570c9fa4db4bf5ac93e31effdc0%2F680b05998af640308e066a1a14ec064d?format=webp&width=800"
                 alt="Advanced Wired Project Topology"
                 className="w-full h-auto object-contain"
               />
@@ -159,7 +159,7 @@ const getProjectDocumentation = (projectId: string) => {
           content: (
             <div className="rounded-lg overflow-hidden border border-white/15" style={{ backgroundColor: "#0E0E0E" }}>
               <img
-                src="https://cdn.builder.io/api/v1/image/assets%2Fe38be570c9fa4db4bf5ac93e31effdc0%2Faa56b29e050b4c12b481b16b12533a36?format=webp&width=800"
+                src="https://cdn.builder.io/api/v1/image/assets%2Fe38be570c9fa4db4bf5ac93e31effdc0%2F5eedcc45293c47fca5efde586cdd875b?format=webp&width=800"
                 alt="Wireless AOS Project Topology"
                 className="w-full h-auto object-contain"
               />
@@ -204,7 +204,7 @@ const getProjectDocumentation = (projectId: string) => {
           content: (
             <div className="rounded-lg overflow-hidden border border-white/15" style={{ backgroundColor: "#0E0E0E" }}>
               <img
-                src="https://cdn.builder.io/api/v1/image/assets%2Fe38be570c9fa4db4bf5ac93e31effdc0%2F85bca59cb5e54a6e881fce74fd4b0b07?format=webp&width=800"
+                src="https://cdn.builder.io/api/v1/image/assets%2Fe38be570c9fa4db4bf5ac93e31effdc0%2F9f5880a1db424dcdbb8f86439455ecbd?format=webp&width=800"
                 alt="Wireless IAP Project Topology"
                 className="w-full h-auto object-contain"
               />
