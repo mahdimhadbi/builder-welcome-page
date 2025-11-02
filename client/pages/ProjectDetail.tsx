@@ -341,7 +341,27 @@ const getProjectDocumentation = (projectId: string) => {
         },
         {
           heading: "VLAN Configuration Details",
-          content: "VLAN 100 (10.10.100.0/24): MMs | VLAN 101 (10.10.101.0/24): Controllers 1 | VLAN 102 (10.10.102.0/24): Controllers 2 | VLAN 103 (10.10.103.0/24): Controllers 3 | VLAN 104 (10.10.104.0/24): Controllers 4 | VLAN 105 (10.10.105.0/24): Controllers 5 | VLAN 106 (10.10.106.0/24): APs | VLAN 107 (10.10.107.0/24): APs | VLAN 108-109: APs | VLAN 110 (10.10.110.0/24): APs RAP | VLAN 111-118 (10.10.111-118.0/24): Clients network | VLAN 119 (10.10.119.0/24): Hardware MM | VLAN 120 (10.10.120.0/24): Servers",
+          content: (
+            <TableComponent
+              headers={["ID", "VLAN Name", "Subnet", "Gateway", "Description"]}
+              rows={[
+                ["100", "VLAN 100", "10.10.100.0/24", "10.10.100.1 on W-SW1-AOS", "MMs"],
+                ["101", "VLAN 101", "10.10.101.0/24", "10.10.101.1 on W-SW1-AOS", "Controllers 1"],
+                ["102", "VLAN 102", "10.10.102.0/24", "10.10.102.1 on W-SW1-AOS", "Controllers 2"],
+                ["103", "VLAN 103", "10.10.103.0/24", "10.10.103.1 on W-SW1-AOS", "Controllers 3"],
+                ["104", "VLAN 104", "10.10.104.0/24", "10.10.104.1 on W-SW1-AOS", "Controllers 4"],
+                ["105", "VLAN 105", "10.10.105.0/24", "10.10.105.1 on W-SW1-AOS", "Controllers 5"],
+                ["106", "VLAN 106", "10.10.106.0/24", "10.10.106.1 on W-SW1-AOS", "APs"],
+                ["107", "VLAN 107", "10.10.107.0/24", "10.10.107.1 on W-SW1-AOS", "APs"],
+                ["108", "VLAN 108", "10.10.108.0/24", "10.10.108.1 on W-SW1-AOS", "APs"],
+                ["109", "VLAN 109", "10.10.109.0/24", "10.10.109.1 on W-SW1-AOS", "APs"],
+                ["110", "VLAN 110", "10.10.110.0/24", "10.10.110.1 on W-SW1-AOS", "APs RAP"],
+                ["111-118", "VLAN 111-VLAN118", "10.10.111-118.0/24", "10.10.11x.1 on W-SW1-AOS", "Clients network or other"],
+                ["119", "VLAN 119", "10.10.119.0/24", "10.10.119.1 on W-SW1-AOS", "Hardware MM"],
+                ["120", "VLAN 120", "10.10.120.0/24", "10.10.120.1 on W-SW1-AOS", "Servers"],
+              ]}
+            />
+          ),
         },
         {
           heading: "Important VLAN Notes",
