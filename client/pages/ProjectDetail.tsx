@@ -60,27 +60,99 @@ const getProjectDocumentation = (projectId: string) => {
         },
         {
           heading: "Network Devices",
-          content: "C03U26-8325-1: 8325-48Y8C (10.202.156.20:2318) | C03U27-8325-2: 8325-48Y8C (10.202.156.20:2319) | C03U29-5710: HPE 5710 24XGT (10.202.156.20:2321) | C03U30-5710: HPE 5710 24XGT (10.202.156.20:2322) | C03U24-2930M: ARUBA 2930M (10.202.156.20:2316) | C03U25-2930M: ARUBA 2930M (10.202.156.20:2317) | C03U23-6300M: Aruba 6300M (10.202.156.20:2351) | C03U22-6300M: Aruba 6300M (10.202.156.20:2352) | C03U31-6300F-1: Aruba 6300F (10.202.156.20:2305) | C03U32-6300F-2: Aruba 6300F (10.202.156.20:2306) | C03U28.7210: Aruba 7210 MC (10.202.156.20:2320) | Management PC: Windows Server 2019 (172.17.2.67 RDP) | Wired-Client-01: Windows 10 (172.17.2.97) | Wired-Client-02: Windows 10 (172.17.2.94)",
+          content: (
+            <TableComponent
+              headers={["Device", "Model / OS", "SKU", "Console Access (Telnet) / MGMT"]}
+              rows={[
+                ["C03U26-8325-1", "8325-48Y8C 48p 25G 8p 100G", "JL635A", "10.202.156.20:2318"],
+                ["C03U27-8325-2", "8325-48Y8C 48p 25G 8p 100G", "JL635A", "10.202.156.20:2319"],
+                ["C03U29-5710", "HPE 5710 24XGT 6QSFP+/2QSFP28 Switch", "JL689A", "10.202.156.20:2321"],
+                ["C03U30-5710", "HPE 5710 24XGT 6QSFP+/2QSFP28 Switch", "JL689A", "10.202.156.20:2322"],
+                ["C03U24-2930M", "ARUBA 2930M 24G POE+ 1-SLOT SWITCH", "JL320A", "10.202.156.20:2316"],
+                ["C03U25-2930M", "ARUBA 2930M 24G POE+ 1-SLOT SWITCH", "JL320A", "10.202.156.20:2317"],
+                ["C03U23-6300M", "Aruba 6300M 24-port 4-port SFP56 Switch", "JL320A", "10.202.156.20:2351"],
+                ["C03U22-6300M", "Aruba 6300M 24-port 4-port SFP56 Switch", "JL320A", "10.202.156.20:2352"],
+                ["C03U31-6300F-1", "Aruba 6300F 24G 4SFP56 Switch", "JL668A", "10.202.156.20:2305"],
+                ["C03U32-6300F-2", "Aruba 6300F 24G 4SFP56 Switch", "JL668A", "10.202.156.20:2306"],
+                ["C03U28.7210", "Aruba 7210 Mobility Controller", "JW743A", "10.202.156.20:2320"],
+                ["vm-c01-arubabrg (management PC)", "Windows Server 2019", "na", "172.17.2.67 / 10.93.144.55 (use RDP)"],
+                ["Wired-Client-01", "Windows 10", "na", "172.17.2.97"],
+                ["Wired-Client-02", "Windows 10", "na", "172.17.2.94"],
+              ]}
+            />
+          ),
         },
         {
           heading: "8325 Switches Interfaces",
-          content: "1/1/1: 10GbE links to 5710 Switches | 1/1/2: 1GbE links to 2930M Switches | 1/1/3: 1GbE links to 2930M Switches | 1/1/4: 1GbE links to 6300M Switches | 1/1/5: 10GbE-T to Mobility controller | 1/1/45-46: 2x 25G Uplink to CORE router (6300F-1 & 6300F-2) | 1/1/55-56: 100GbE-QSFP-DAC for VSX ISL | MGMT: Management Port connected to TOR1-VSF switch",
+          content: (
+            <TableComponent
+              headers={["Switch", "Interface(s)", "Description", "Reference of transceiver in use"]}
+              rows={[
+                ["8325 Switches", "1/1/1", "10GbE links to the 5710 Switches", "813874-B21 HPE 10GBase‑T SFP+ Transceiver"],
+                ["8325 Switches", "1/1/2", "1GbE links to the 2930M Switches", "J8177D HPE Aruba Networking 1G SFP RJ45 T 100m Cat5e Transceiver"],
+                ["8325 Switches", "1/1/3", "1GbE links to the 2930M Switches", "453156-001 HP BLc VC 1GB SFP RJ-45 Module"],
+                ["8325 Switches", "1/1/4", "1GbE links to the 6300M Switches", "J9281D Aruba 10G SFP+ to SFP+ 1m Direct Attach Copper Cable"],
+                ["8325 Switches", "1/1/5", "10GbE-T to Mobility controller", "2XJ9150D Aruba 10G SFP%2B LC SR 300m MMF XCVR Cable"],
+                ["8325 Switches", "1/1/2012", "10GbE-T for VSX Keepalive", "2XJ9150D Aruba 10G SFP%2B LC SR 300m MMF XCVR"],
+                ["8325 Switches", "1/1/45-46", "2x 25G - Uplink to CORE router -6300F-1 & 6300F-2", "2x JL488A Aruba 25G SFP28 to SFP28 3m Direct Attach Copper Cable"],
+                ["8325 Switches", "1/1/55-56", "100GbE-QSFP-DAC for VSX ISL", "2x R0Z25A 100G QSFP28 to QSFP28 1m DAC Cable"],
+                ["8325 Switches", "MGMT", "Management Port connected to TOR1-VSF switch", "RJ45"],
+              ]}
+            />
+          ),
         },
         {
           heading: "5710 Switches Interfaces",
-          content: "FGx/0/25-26: 40GbE SFP28-DAC for IRF Link | Ten1/0/1-TG2/0/1 (lag1): Uplink to 8325 Switches | MGMT: Management Port connected to TOR1-VSF switch",
+          content: (
+            <TableComponent
+              headers={["Switch", "Interface(s)", "Description", "Transceiver /RJ45"]}
+              rows={[
+                ["5710 Switches", "FGx/0/25-26", "40GbE SFP28-DAC for IRF Link", "2x JG326A HPE X240 40G QSFP+ QSFP+ 1m DAC Cable"],
+                ["5710 Switches", "Ten1/0/1-TG2/0/1 (lag1)", "Uplink to 8325 Switches", "2xRj45 to 813874-B21 HPE 10GBase-T SFP+ to RJ45 transceiver"],
+                ["5710 Switches", "MGMT", "Management Port connected to TOR1-VSF switch", "RJ45"],
+              ]}
+            />
+          ),
         },
         {
           heading: "2930M Switches Configuration",
-          content: "22-23: 2x1GbE for trunk (trk1) ISL | 1-2: 2x1Gbe Uplink to 8325 Switches VSX | 24: Management Port connected to TOR1-VSF switch",
+          content: (
+            <TableComponent
+              headers={["Switch", "Interface(s)", "Description", "Transceiver /RJ45"]}
+              rows={[
+                ["2930M Switches x2", "22-23", "2x1GbE for trunk trk1 ISL", "2xRj45 Interswitch 2930F link"],
+                ["2930M Switches x2", "1-2", "2x1Gbe Uplink to 8325 Switches VSX", "4xRj45 to J8177D Aruba 1G SFP RJ45 T 100m Cat5e Transceiver"],
+                ["2930M Switches x2", "24", "Management Port connected to TOR1-VSF switch", "RJ45"],
+              ]}
+            />
+          ),
         },
         {
           heading: "6300M Switches Configuration",
-          content: "27-28: 2x50GbE-DAC for VSF | x/1/26: 2x10Gbe transceivers for uplink to VSX 60 | 24: Management Port connected to TOR1-VSF switch",
+          content: (
+            <TableComponent
+              headers={["Switch", "Interface(s)", "Description", "Transceiver /RJ45"]}
+              rows={[
+                ["6300M Switches x2", "27-28", "2x50GbE-DAC for VSF", "2x R0M46A HPE 50G SFP56 to SFP56 0.65m DAC Cable"],
+                ["6300M Switches x2", "x/1/26", "2x10Gbe transceivers for uplink to VSX 60", "2x J9281D Aruba 10G SFP28 to SFP28 1m DAC Cable"],
+                ["6300M Switches x2", "24", "Management Port connected to TOR1-VSF switch", "RJ45"],
+              ]}
+            />
+          ),
         },
         {
           heading: "6300F Switches Configuration",
-          content: "1/1/27-28: 2x 50G ISL between core routers | 1/1/2025: 25G downlink to C03U26-8325-1 | 1/1/2026: 25G downlink to C03U27-8325-2 | MGMT: Management Port connected to TOR1-VSF switch",
+          content: (
+            <TableComponent
+              headers={["Switch", "Interface(s)", "Description", "Transceiver /RJ45"]}
+              rows={[
+                ["6300F switches X2", "1/1/27-28", "2x 50G - ISL between two core routers", "2x R0M46A Aruba 50G SFP56 to SFP56 0.65m DAC Cable"],
+                ["6300F switches X2", "1/1/2025", "25G – downlink to C03U26-8325-1", "2x JL488A 25G SFP28 3M DAC"],
+                ["6300F switches X2", "1/1/2026", "25G – downlink to C03U27-8325-2", "1xJL487A 25G SFP28 0.65M DAC, 1x JL488A 25G SFP28 3M DAC"],
+                ["6300F switches x2", "MGMT", "Management Port connected to TOR1-VSF switch", "RJ45"],
+              ]}
+            />
+          ),
         },
         {
           heading: "VLAN Configuration",
