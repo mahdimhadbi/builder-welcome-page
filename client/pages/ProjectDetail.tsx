@@ -294,7 +294,21 @@ const getProjectDocumentation = (projectId: string) => {
         },
         {
           heading: "Virtual Servers",
-          content: "ClearPass 6.11 Servers: M 172.17.2.131, D 172.17.10.131 | ClearPass 6.9 Servers: M 172.17.2.133, D 172.17.10.133 | ClearPass 6.11 Monitoring: M 172.17.2.132, D 172.17.10.132 | Windows 10 Management: 172.17.2.2 | Ubuntu Client: NIC1 172.17.2.138, NIC2 172.17.10.138 | Windows 10 Wired-1: NIC1 172.17.2.136, NIC2 172.17.10.136 | Windows 11 Wired-2: NIC1 172.17.2.137, NIC2 172.17.10.137 | Windows 10 WiFi Host: M 172.17.2.138, NIC1 172.17.2.138 | Server 2016: NIC1 172.17.2.135, NIC2 172.17.10.135",
+          content: (
+            <TableComponent
+              headers={["System", "Hostname", "NIC1 / Management IP", "NIC2 / Data IP"]}
+              rows={[
+                ["ClearPass 6.11", "C06-CPPM-3", "172.17.2.131", "172.17.10.131"],
+                ["ClearPass 6.9", "C06-CPPM-4", "172.17.2.133", "172.17.10.133"],
+                ["ClearPass 6.11 Monitoring", "C06-CPPM-Monitoring", "172.17.2.132", "172.17.10.132"],
+                ["Windows Server 2016", "c06-CPPM-AD", "172.17.2.135", "172.17.10.135"],
+                ["Windows 10 Management", "C06-CPPM-Wired-1", "172.17.2.136", "172.17.10.136"],
+                ["Windows 11", "C06-CPPM-Wired-2", "172.17.2.137", "172.17.10.137"],
+                ["Windows 10 WiFi Host", "c06-CPPM-Wifi-host", "172.17.2.138", "172.17.10.138"],
+                ["Ubuntu Client", "c06-CPPM-Ubuntu-host", "172.17.2.139", "172.17.10.139"],
+              ]}
+            />
+          ),
         },
       ],
     },
