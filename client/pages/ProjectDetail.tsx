@@ -117,7 +117,27 @@ const getProjectDocumentation = (projectId: string) => {
         },
         {
           heading: "Network Devices",
-          content: "AR03U23-8525: 8325-48Y8C (172.16.16.14:2310) | AR03U22-8525: 8325-48Y8C (172.16.16.14:2309) | AR03U19-6300M: 6300M 24-port (172.16.16.14:2306) | AR03U18-6300M: 6300M 24-port (172.16.16.14:2307) | AR03U21-5940: 5940 48SFP+ 6QSFP+ (172.16.16.14:2321) | AR03U20-5940: 5940 48SFP+ 6QSFP+ (172.16.16.14:2324) | AR03U17-2530-OOBM: 2530-24G (172.17.15.6 SSH) | RouterA: AOS-CX Virtual (172.17.16.41 SSH) | RouterB: AOS-CX Virtual (172.17.16.42 SSH) | RouterC: AOS-CX Virtual (172.17.16.43 SSH) | MC1: Virtual Mobility Controller | Wired-MGMT-01: Windows Server 2016 (172.17.16.25 RDP) | Wired-Client-01: Windows 10 (172.17.16.26 RDP) | Wired-Client-02: Windows 10 (172.17.16.27 RDP)",
+          content: (
+            <TableComponent
+              headers={["Device", "Model / OS", "Console Access (Telnet) / MGMT"]}
+              rows={[
+                ["AR03U23-8525", "8325-48Y8C 48p 25G 8p 100G (JL635A)", "172.16.16.14:2310"],
+                ["AR03U22-8525", "8325-48Y8C 48p 25G 8p 100G (JL635A)", "172.16.16.14:2309"],
+                ["AR03U19-6300M", "6300M 24-port 1GbE (JL662A)", "172.16.16.14:2306"],
+                ["AR03U18-6300M", "6300M 24-port 1GbE (JL662A)", "172.16.16.14:2307"],
+                ["AR03U21-5940", "5940 48SFP+ 6QSFP+ (JH395A)", "172.16.16.14:2321"],
+                ["AR03U20-5940", "5940 48SFP+ 6QSFP+ (JH395A)", "172.16.16.14:2324"],
+                ["AR03U17-2530-OOBM", "2530-24G (J9776A)", "172.17.15.6 (use SSH)"],
+                ["RouterA", "AOS-CX Virtual 10.14.1000", "172.17.16.41 (use SSH)"],
+                ["RouterB", "AOS-CX Virtual 10.14.1000", "172.17.16.42 (use SSH)"],
+                ["RouterC", "AOS-CX Virtual 10.14.1000", "172.17.16.43 (use SSH)"],
+                ["MC1", "Virtual Mobility Controller", "Not connected (on request)"],
+                ["Wired-MGMT-01", "Windows Server 2016", "172.17.16.25 (use RDP)"],
+                ["Wired-Client-01", "Windows 10", "172.17.16.26 (use RDP)"],
+                ["Wired-Client-02", "Windows 10", "172.17.16.27 (use RDP)"],
+              ]}
+            />
+          ),
         },
         {
           heading: "8325 Switches Interfaces",
