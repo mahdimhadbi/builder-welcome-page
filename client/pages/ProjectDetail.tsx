@@ -2,6 +2,33 @@ import { useParams, useNavigate } from "react-router-dom";
 import { ArrowLeft, Network, Zap, ExternalLink, Maximize, Minimize } from "lucide-react";
 import { useState } from "react";
 
+const TableComponent = ({ headers, rows }: { headers: string[]; rows: string[][] }) => (
+  <div className="overflow-x-auto border border-white/15 rounded-lg">
+    <table className="w-full text-sm">
+      <thead>
+        <tr className="bg-green-900/30 border-b border-white/15">
+          {headers.map((header, i) => (
+            <th key={i} className="px-4 py-3 text-left text-green-300 font-semibold">
+              {header}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row, i) => (
+          <tr key={i} className="border-b border-white/10 hover:bg-white/5">
+            {row.map((cell, j) => (
+              <td key={j} className="px-4 py-3 text-slate-300">
+                {cell}
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+);
+
 const getProjectDocumentation = (projectId: string) => {
   const docs: Record<string, { title: string; sections: Array<{ heading: string; content: string | React.ReactNode }> }> = {
     "wired-technology": {
