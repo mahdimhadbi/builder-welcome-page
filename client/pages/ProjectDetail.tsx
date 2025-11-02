@@ -369,11 +369,28 @@ const getProjectDocumentation = (projectId: string) => {
         },
         {
           heading: "Wireless Clients",
-          content: "WLAN-Client-1: Windows10-aosuser1.aos (172.17.2.66 / 10.202.156.64) | WLAN-Client-2: Ubunto_wifiuser (172.17.2.88 / 10.202.156.60) | Note: For Android/iOS, engineers test with their own smartphones",
+          content: (
+            <TableComponent
+              headers={["System", "Hostname", "IP Address"]}
+              rows={[
+                ["WLAN-Client-1", "Windows10-aosuser1.aos", "172.17.2.66 / 10.202.156.64"],
+                ["WLAN-Client-2", "Ubunto_wifiuser", "172.17.2.88 / 10.202.156.60"],
+              ]}
+            />
+          ),
         },
         {
           heading: "Wireless Virtual Servers",
-          content: "NPS/DHCP For Clients: aosserver1.aos (172.17.2.120 / 10.202.156.61, Data: 10.10.100.10) | ClearPass10: aosclearpass.aos (172.17.2.112 / 10.202.156.60, Data: 10.10.40.112) | Airwave: aosairwave.aos (172.17.2.113 / 10.202.156.60, Data: 10.10.100.114)",
+          content: (
+            <TableComponent
+              headers={["System", "Hostname", "MGMT IP Address", "Data ip"]}
+              rows={[
+                ["NPS/DHCP For Clients", "aosserver1.aos", "172.17.2.120 / 10.202.156.61", "10.10.100.10"],
+                ["ClearPass10", "aosclearpass.aos", "172.17.2.112 / 10.202.156.60", "10.10.40.112"],
+                ["Airwave", "aosairwave.aos", "172.17.2.113 / 10.202.156.60", "10.10.100.114"],
+              ]}
+            />
+          ),
         },
       ],
     },
