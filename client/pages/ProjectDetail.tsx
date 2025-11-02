@@ -141,15 +141,47 @@ const getProjectDocumentation = (projectId: string) => {
         },
         {
           heading: "8325 Switches Interfaces",
-          content: "1/1/1-1/1/2: 10GbE links to 6300M Switches | 1/1/3-1/1/4: 10GbE links to 5940 Switches | 1/1/5: Link to virtual Mobility Controller | 1/1/7: Link to virtual AOS-CX Routers | 1/1/45: 1GbE link for VSX Keepalive | 1/1/46-48: 10GbE-SFP+-DAC for VSX ISL | MGMT: Management Port connected to OOBM Switch",
+          content: (
+            <TableComponent
+              headers={["Switch", "Interface(s)", "Description"]}
+              rows={[
+                ["8325 Switches", "1/1/1-1/1/2", "10GbE links to the 6300M Switches"],
+                ["8325 Switches", "1/1/3-1/1/4", "10GbE links to the 5940 Switches"],
+                ["8325 Switches", "1/1/5", "Link to virtual Mobility Controller"],
+                ["8325 Switches", "1/1/7", "Link to virtual AOS-CX Routers"],
+                ["AR03U23-8525", "1/1/36", "Uplink to the Lab Core"],
+                ["8325 Switches", "1/1/45", "1GbE link for VSX Keepalive"],
+                ["8325 Switches", "1/1/46-48", "10GbE-SFP+-DAC for VSX ISL"],
+                ["8325 Switches", "MGMT", "Management Port connected to OOBM Switch"],
+              ]}
+            />
+          ),
         },
         {
           heading: "6300M Switches Interfaces",
-          content: "1/1/1: Link to MGMT PC 1 | 1/1/3: Link to Client PC 1 | 1/1/25-26: Uplink to 8325 Switches | 1/1/27-28: 10GbE links for VSF ISL",
+          content: (
+            <TableComponent
+              headers={["Switch", "Interface(s)", "Description"]}
+              rows={[
+                ["AR03U19-6300M", "1/1/1", "Link to MGMT PC 1"],
+                ["AR03U19-6300M", "1/1/3", "Link to Client PC 1"],
+                ["6300M Switches", "1/1/25-26", "Uplink to 8325 Switches"],
+                ["6300M Switches", "1/1/27-28", "10GbE links for VSF ISL"],
+              ]}
+            />
+          ),
         },
         {
           heading: "5940 Switches Interfaces",
-          content: "Ten1/1/19-20: 10GbE links for IRF ISL | Ten1/1/23-24: Uplink to 8325 Switches",
+          content: (
+            <TableComponent
+              headers={["Switch", "Interface(s)", "Description"]}
+              rows={[
+                ["5940 Switches", "Ten1/1/19-20", "10GbE links for IRF ISL"],
+                ["5940 Switches", "Ten1/1/23-24", "Uplink to 8325 Switches"],
+              ]}
+            />
+          ),
         },
         {
           heading: "VLAN Configuration",
